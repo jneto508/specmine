@@ -2,7 +2,7 @@
 
 CS 520, Fall 2026 · Declan Daley, Joshua Neto, and Alexandre Banos
 
-This repository supports the final report, **Scoring OpenSpec Packages and Tracing Follow-Up Fixes in SpecMine**, and the grade-versus-follow-up chart from the presentation. It contains the original collection and grading scripts, scoring prompts, saved grades and review decisions, and the report source and PDF.
+This repository supports the final report, **Spec Quality and Follow-Up Fixes in SpecMine**, and the grade-versus-follow-up chart from the presentation. It contains the collection and grading scripts, the rubric, saved grades and review decisions, and the report source and PDF.
 
 ## Replay the submitted results
 
@@ -28,29 +28,23 @@ The replay checks the bundled input hashes first. After dependency installation,
 
 | Report or presentation result | File generated in reproduced/ | Saved input |
 |---|---|---|
-| Table 1. Grading outcomes | `table_1_grading.csv` | Four scoring runs |
-| Table 2. Scores by rubric item | `table_2_rubric_dimensions.csv` | Two strict scoring runs |
-| Table 3. Coverage by pass | `table_3_collection_coverage.csv` | November API summary, clone ledger, and cached Git audit |
-| Table 4. First eleven complete windows | `table_4_initial_windows.csv` | December continuation ledger |
-| Table 5. Ten fixed-order windows | `table_5_fixed_order_windows.csv` | Fixed-order window audit |
-| Table 6. Landing grade and fix comparison | `table_6_landing_grade_comparison.csv` | Paired landing grades and complete windows |
-| Table 7. GitHub review coverage | `table_7_review_coverage.csv` | PR-by-PR review counts |
-| Table 8. First nine verified fixes | `table_8_verified_fix_evidence.csv` | November decisions, case notes, and original and corrective revisions |
-| Timing of the first fixes | `november_fix_timing.csv` | Candidate dates and decisions |
-| 500-spec presentation figure | `figure_grades_and_followup.png`, the corresponding vector PDF, and chart CSVs | Saved grades and screening ledgers |
-| Spearman correlations | `spearman.csv` | Coded follow-up signal and four component grades |
-| Other reported totals | `report_results.json` | Grading comparisons, review summaries, and benchmark timings |
+| Table 1. Rubric score distribution | `report_rubric_distribution.csv` | Four rubric scores for each of the 500 accepted grades in `spec_status.csv` |
+| Table 2. Verified follow-up fixes by grade | `report_verified_fixes_by_grade.csv` | Overall grades and distinct verified repair IDs in `spec_status.csv` |
+| Table 3. Spearman correlations | `spearman.csv` | Grades and binary outcomes rebuilt from the screening ledgers |
+| Review coverage for RQ2 | `table_7_review_coverage.csv` | PR-by-PR review counts in `rq2_review_coverage_2026-12-15.csv` |
+| Timing of the first nine verified repairs | `november_fix_timing.csv` | Candidate dates and review decisions from the earlier audit |
+| Overall mean grade and outcome totals | `report_results.json` under `final_scan` | Accepted grades and screening ledgers |
+| 500-spec presentation figure | `figure_grades_and_followup.png`, its PDF, and the chart CSVs | Saved grades and screening ledgers |
 
-The source of the report is `outputs/SpecMine_Final_Report.tex`. Use `tectonic outputs/SpecMine_Final_Report.tex` to build it, or open the included PDF. The replay writes the computed outputs separately for comparison.
+The source of the report is `outputs/SpecMine_Final_Report.tex`. Use `tectonic outputs/SpecMine_Final_Report.tex` to build it, or open the included PDF. To check either worked example, look up TypeMD or LazySSH in `outputs/rq1_clone_review_2026-11-16/independent_adjudications.json`. The replay also rebuilds supporting CSVs for the earlier grading and 180-day window audits.
 
 ### How we counted cases
 
-- Grades use the average of four integer rubric scores. We count accepted grades and compare matching spec IDs when studying a change in rubric.
+- Grades use the average of four integer rubric scores. The 500 accepted grades include 57 reused grades on identical spec text and 443 specs graded in the final pass.
 - The larger scan uses a file overlap or a reference to the implementation along with corrective language. We leave out candidates the reviewer ruled unrelated. We count a zero only after a complete review of the 180-day window.
 - The rank correlation uses 227 specs. The positive group has 9 specs with a verified fix and 145 with an unverified candidate. The other group has 9 completed windows with zero fixes and 64 screens with no qualifying signal. We exclude 273 specs without a usable link. The code uses average ranks for ties and 99,999 two-sided permutations with seed 20261215.
-- The separate 50-spec audit contributes 21 cases with both a landing-text grade and a complete 180-day review. Eighteen had an original grade on the same text as the landing grade.
 - Each inline thread is counted once using its opening comment. The review coverage table uses the 11 validated implementation PRs. The five-PR purposive pilot has its own label.
-- For a verified fix, the original patch must show what the spec introduced and the later patch must show the repair. The evidence appendix lists case notes and links for each of the first nine fixes.
+- For a verified fix, the original patch must show what the spec introduced and the later patch must show the repair. Nine graded specs had a verified fix, with 12 distinct repairs in total. The verified-fix table counts recorded repairs at each grade, including rows where verified counts are zero and search coverage varies by spec.
 
 ## Get the full release and audit the input counts
 
@@ -62,7 +56,7 @@ The raw release audit needs `openspec_artifact_files.parquet`, `pr_files.parquet
 python -B release_tools.py audit --data data --output reproduced/dataset_audit.json
 ```
 
-This verifies the saved SHA-256 hashes and recomputes the report's release counts. The original directory query retains PR metadata in its distinct rows, yielding 5,126 rows. Collapsing those to unique repository, spec-directory, and PR-number keys yields 5,125. The stricter exact-artifact join yields 5,049 keys. The raw files are about 1.6 GB in total. The repo includes the derived scoring and review evidence needed for the quick replay. The saved Parquet audit is in `frozen/dataset_audit.json`.
+This verifies the saved SHA-256 hashes and recomputes the release audit counts. The raw files are about 1.6 GB in total. The repo includes the derived scoring and review evidence needed for the quick replay. The saved Parquet audit is in `frozen/dataset_audit.json`.
 
 To restore the exact grading text from the release, run:
 
@@ -104,10 +98,5 @@ The separate six-implementation pilot can be rebuilt from its preserved metadata
 
 `src/`, `research/`, `prompts/`, and `tests/` contain the pipeline, analysis, grading protocols, and tests. `outputs/` contains the report and saved inputs. `frozen/input_manifest.json` documents checksums and provenance. The package keeps the needed derived columns and evidence references. It omits downloaded repository clones, raw upstream artifacts, API response caches, and local credentials.
 
-Course staff need access to the Git repository you submit. From the Git copy of this package, add the destination you plan to share, push the `main` branch, and submit the resulting repository link.
-
-```sh
-git remote add submission <repository-url>
-git push -u submission main
-```
+Submit the [SpecMine repository link](https://github.com/jneto508/specmine) with the report and slides. Course staff need access to the repository to run the replay.
 

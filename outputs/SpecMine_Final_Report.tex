@@ -3,364 +3,174 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{fontspec}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
-\usepackage{booktabs,tabularx,array,float}
-\usepackage{xurl}
-\usepackage{hyperref}
-\hypersetup{hidelinks,pdftitle={Scoring OpenSpec Packages and Tracing Follow-Up Fixes in SpecMine},pdfsubject={CS 520 Fall 2026 Mining Challenge final report draft}}
-\urlstyle{same}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Spec Quality and Follow-Up Fixes in SpecMine},
+  pdfauthor={Alexandre Banos, Declan Daley, Joshua Neto}
+}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\setlength{\tabcolsep}{6pt}
-\renewcommand{\arraystretch}{1.14}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcommand{\artifact}[1]{{\urlstyle{tt}\nolinkurl{#1}}}
-\newcommand{\captiontable}[1]{\caption{\raggedright #1}\vspace{3pt}}
+\setlength{\parskip}{5pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
 
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Scoring OpenSpec Packages and Tracing\\[2pt] Follow-Up Fixes in SpecMine\par}
-\vspace{8pt}
-{\normalsize CS 520, Fall 2026 \quad MSR 2027 Mining Challenge track\par}
-{\small Declan Daley, Joshua Neto, Alexandre Banos \quad December 2026\par}
+{\LARGE\bfseries Spec Quality and Follow-Up Fixes in SpecMine\par}
+\vspace{6pt}
+Alexandre Banos, Declan Daley, and Joshua Neto\par
+CS 520, Fall 2026 \enspace\textbullet\enspace MSR 2027 Mining Challenge
 \end{center}
 
-\noindent\textbf{Abstract.}
-We wanted to know whether a better spec means fewer fixes after the code ships. We graded 500 OpenSpec packages from SpecMine and looked for follow-up fixes in GitHub history. We could use 227 packages in a rough comparison. The overall grade had almost no rank correlation with finding a fix or a fix candidate (Spearman ρ = +0.017). In a closer review of the first 50 specs, we linked 28 to landed code and verified the first nine repairs by tracing the behavior from the original change to the later patch. We also checked 11 implementation PRs for inline feedback on both the spec and its code and found zero such pairs.
+\section{Introduction and related work}
 
-\section{Introduction}
+As AI-assisted coding becomes a more common way to develop software, specs are becoming part of what developers hand to a coding tool before it starts writing code. We wanted to know whether the quality of those instructions tells us anything about what happens once the code lands. Follow-up fixes seemed like one way to look at that question, since they can show where an implementation needed more work. We also wanted to see what reviewers pay attention to when they comment on the spec and the code for the same change.
 
-A written spec can help a developer or an AI coding agent understand what to build. We wanted to see whether that meant less rework later. The hard part was following the same feature through Git history. A later change can be called a fix and can touch the same file while doing work on a different feature.
+We used SpecMine v1.0, the July 2026 dataset released for the MSR 2027 Mining Challenge. It gave us a starting point for finding OpenSpec packages and connecting them to GitHub changes. The challenge's questions about spec quality and what happens to specs after they are written helped us choose our two research questions.\footnote{\href{https://doi.org/10.5281/zenodo.22102779}{SpecMine v1.0 dataset} and \href{https://2027.msrconf.org/track/msr-2027-mining-challenge}{MSR 2027 Mining Challenge}.}
 
-We started with the same two questions as our presentation.
+\begin{description}
+  \item[RQ1.] Do higher-quality specs predict fewer follow-up fixes after the code lands?
+  \item[RQ2.] How does review feedback on a spec differ from feedback on the code it describes?
+\end{description}
 
-\textbf{RQ1.} Do higher-quality specs predict fewer follow-up fixes after the code lands?
-
-\textbf{RQ2.} How does review feedback on specification files differ from feedback on the code they describe?
-
-The 500-spec scan showed almost no relationship between grade and finding a fix signal. Our smaller review of 21 complete windows showed fewer fixes among the highest-scoring specs, but the size of the gap changed with the grader. For RQ2, we found no paired inline spec and code reviews in the 11 linked PRs, so we could not compare feedback types.
-
-\section{Background and related work}
-
-The MSR 2027 Mining Challenge identifies specification quality, implementation, and lifecycle as research directions for SpecMine. Agarwal et al.\ describe the corpus and report that real projects use specifications both to preserve intent and to describe implementation detail \cite{challenge,agarwal}. We focus on the point where those artifacts must be linked to a particular landed change and followed through repository history.
-
-Montgomery et al.\ mapped 105 empirical studies of requirements quality and found that researchers commonly discuss ambiguity, completeness, consistency, and correctness, while evidence-based evaluation of quality attributes is relatively scarce \cite{montgomery}. We operationalize four dimensions for the OpenSpec bundle and use human examples to inform the grader. A future agreement study is needed to establish whether the model applies those dimensions as intended.
-
-Kalliamvakou et al.\ identified gaps between software development activity and what can be recovered from GitHub records \cite{kalliamvakou}. Work on fix-inducing changes links later bug fixes to earlier edits in version history \cite{sliwerski}. Our unit adds an earlier link from the specification package to the landed implementation. We require a behavioral explanation supported by both patches because a shared file can contain several unrelated changes.
+We graded 500 specs and found 12 verified repairs across nine of them. For the 227 specs we could include in a broader comparison, the overall grade had almost no relationship with whether the scan found a verified fix or a candidate. We could not tell whether better specs lead to fewer repairs. We also checked 11 implementation pull requests for RQ2 and found too few paired reviews to compare how people reviewed specs and code.
 
 \section{Methodology}
 
-\subsection{Dataset and sampling}
+\subsection{Selecting and grading specs}
 
-We used SpecMine v1.0, the July 2026 snapshot \cite{zenodo}, and queried its released Parquet tables with DuckDB. The unit of analysis is one OpenSpec change directory within a repository. We grouped the proposal, design, and tasks by repository and parent path. Each scoring input keeps its original paths, artifact content hashes, a stable package ID derived from repository and directory, and a separate hash of the bundled text.
+We queried the SpecMine Parquet files with DuckDB and grouped the artifacts by repository and OpenSpec change directory. A spec in this report is one change directory with a nonempty proposal (\texttt{proposal.md}), design (\texttt{design.md}), and task list (\texttt{tasks.md}). We filtered for English and prepared a pool of 1,000 eligible packages. The final set of 500 is the accepted grades saved by the time we stopped. It includes 57 grades reused from earlier runs on matching spec text and 443 accepted during the final pass.
 
-The release audit identified 94,092 OpenSpec directories. Of these, 78,416 contained the three core artifact types and 77,907 passed the audit's fetch-status requirement. Applying the scoring pipeline's additional nonempty-content rule yielded 77,882 gradeable bundles. The directory-based query retrieved 5,126 records across 4,504 packages, covering 5,125 unique package--PR pairs. A narrower query requiring changes to the exact core artifact paths retrieved 5,049 pairs across 4,486 packages.\footnote{Study materials. \artifact{outputs/dataset_inspection.md}, \artifact{research/specmine_analysis.sql}, and \artifact{research/RQ1_FOLLOWUP_FIXES.md}.}
+We made the rubric together and used examples that we graded ourselves to help calibrate the model. Clarity covers how well a spec explains its goal and scope. Specificity covers how precisely it describes the behavior and the work to be done. Traceability covers how well the requirements and tasks connect to the affected parts of the system. Testability covers how well the spec says what to check and what should happen. Each category uses a scale from 1 to 5, and the overall grade is the average of the four. Our calibration records contain 12 ratings from three team members across five specs. We tightened the descriptions of what qualified for different scores after comparing some of the early grades.
 
-For the first grading batch we used the saved deterministic hash-ordered selection of 50 eligible bundles. The second batch added 50 distinct bundles outside Batch 1 and the five human-graded examples. The main follow-up analysis used the first 50 package IDs, spanning 49 repositories, including four packages whose selected score export was missing a grade. A separate purposive pilot was designed to test the linkage and attribution procedure on a small set of known and difficult cases.
+We ran Gemma 4 12B through Ollama on a local computer. For grading, the model saw the three spec files, the rubric, and applicable calibration examples. We kept the implementation and follow-up history out of this step, and when a spec was itself a calibration example, we left its own human ratings out of the model's input. The model returned four scores with short explanations and supporting excerpts. The scoring script checked that the scores were valid and tried to match the excerpts back to the spec files before saving the grade.
 
-\subsection{How we graded specs for RQ1}
+\subsection{Linking a spec to its implementation and later fixes}
 
-We ran Gemma 4 12B locally through Ollama. Its input contained the bundled specification text and a rubric defining four 1--5 dimensions. Clarity measures how well the package communicates intent and scope. Specificity measures the precision of the proposed behavior and work. Traceability measures whether requirements and tasks identify the affected parts of the system. Testability measures how well the package defines verification methods and expected outcomes. The grader generated a score, rationale, and supporting excerpts for each criterion. The scoring input excluded implementation and follow-up evidence.
+We looked up the spec's file paths in SpecMine's pull request file data and joined those matches to pull request metadata. This gave us possible starting points in GitHub history. A PR that edits a spec can be planning or archiving work, so in the closer reviews we checked whether the code in the PR actually implemented the behavior or tasks described in the spec. Once we had a landing point, we used the relevant branch in the locally downloaded Git history and GitHub records to look for changes during the next 180 days. The larger scan also used inferred implementation links where it had a plausible landing point that still needed review.
 
-The first 50 packages were attempted under the original rubric, then with human examples, then with human examples and stricter anchors for scores of 1--3 and 5. Batch 2 used the strict calibrated configuration on fresh packages. All configurations reported here disabled extended model thinking and used approximate evidence matching, a 32,768-token context limit, and a 3,000-token generation limit. The calibration file contains 12 review records from three team members on five packages. The supplied examples used the four criteria shared by the model and the human ratings. The grader excluded a package's own ratings from its prompt when scoring that package. The strict prompt permitted an explained score of 1 where evidence for a dimension was absent.
+We used commit messages, developer comments, PR descriptions, and linked issues to narrow the search. A later change that used corrective language and touched a file from the implementation, or referred back to the implementation, could become a candidate. We used the local model to help triage a subset of candidates using the relevant spec text and patches. The strongest lead for verification was a developer explicitly naming the spec-derived behavior and explaining what was broken. We then checked the original implementation diff and the later patch to confirm that the first change introduced the behavior and that the second repaired it. An issue or a regression test helped when available. We counted each corrective PR or standalone commit once for a spec.
 
-The scoring program validated integer scores and attempted to locate excerpts in the bundle. The approximate evidence configuration preserved the matched source text and flagged non-exact matches. The strict configuration also flagged accepted cases with explained missing evidence. The program retried validation failures and kept failed grades blank. For comparisons, we use the mean of the four scores as a descriptive summary. For a change across prompts, we compare only the same packages with accepted grades in both runs. We give the scored denominator for every summary.\footnote{Study materials. \artifact{src/score_specs.py}, \artifact{prompts/rubric_v1.txt}, \artifact{prompts/rubric_strict_v2.txt}, and \artifact{research/human_calibration_v1.json}.}
+Timing helped us decide which changes to inspect first. In our earlier close review, seven of the first nine verified repairs fell within 30 days of landing, and candidates later in the 180-day window more often remained unverified. We reviewed fewer late candidates, so their lower verification rate could reflect how we spent our review time. A late patch could still count if the link was clear. We only recorded zero fixes when a full 180-day window had been reviewed.
 
-\subsection{How we linked specs, code, and fixes}
+\textbf{A change we verified.} In TypeMD, PR \#254 added template rows to the type editor. The existing delete shortcut skipped the new rows, and issue \#317 described that exact problem and pointed back to the feature. PR \#337 fixed deletion for the template rows and added regression tests. The issue told us where to look, and the original patch, repair, and tests gave us enough evidence to count it.\footnote{\href{https://github.com/typemd/typemd/pull/254/files}{Original TypeMD PR}, \href{https://github.com/typemd/typemd/issues/317}{issue \#317}, and \href{https://github.com/typemd/typemd/pull/337/files}{corrective PR and tests}.}
 
-We first matched exact OpenSpec artifact paths to changed PR files. We joined those files to PR metadata on tool, repository, and PR number. Task-to-code references and artifact history supplied additional leads. An accepted implementation required correspondence between the intended behavior or named tasks and the code that landed. We recorded the target branch and the landed PR or commit, with the final integration as the anchor when the work landed across changes. A specification edit alone could reflect planning or archiving. Exact repository/path joins from OpenSpec artifacts to the broad-census spec table found zero matches, so we did not use that table's traceability or feature fields as package-level keys.
+\textbf{A change we left out.} A later fix to LazySSH's list command looked connected to the implementation we were following. When we checked the version from before that implementation landed, the problem was already there. We left the change out because the history showed that it repaired an older problem.
 
-We found the PR or commit where each feature landed and followed the public branch for up to 180 days. We used Git history and GitHub records to find later changes. The clearest leads were commit messages and linked discussions that named the original change or described the behavior the spec added. Shared files and the word \emph{fix} helped us search, but they could also point to different work in the same code.
+\subsection{Comparing review feedback}
 
-To verify a fix, we read the spec and the original diff to see what behavior the feature added. Then we checked the later patch for a repair to a problem in that same behavior. A developer's explanation helped us connect the two changes, and we used an issue report or regression test when one was available. We counted each repair once by its landed PR or commit. A zero required a completed review of the full 180-day window. For standalone commits without a verified GitHub landing time, we used Git's committer time.\footnote{Study materials. \artifact{src/followup_fix_detection.py}, \artifact{src/rq1_git_inventory.py}, and the archived candidate decisions.}
-
-
-
-We also assessed candidate triage using 13 previously adjudicated controls that represented known fixes and difficult alternatives. The model saw paired patch excerpts and available commit or PR context without the earlier labels. A proposed confirmation needed an exact changed line from each patch. The independent evidence review determined what entered the verified count.
-
-In the final pass we froze the ten elapsed windows whose counts were open and reviewed them in ascending landing-date order. We traced PR merge SHAs missing from the first-parent list to their enclosing first-parent integrations when reachable. Otherwise we retrieved and examined the public PR patch separately. We deduplicated reviews by PR or standalone commit. Coverage describes observable public integrations on the designated branch. Direct commits erased by a history rewrite may be unobservable.
-
-We recovered each elapsed package's proposal, design, and task files at its landing SHA. A separate AI assessor applied the existing strict anchors to the recovered text. The grading packets omitted prior scores and follow-up outcomes, although the assessor knew the previous study and some earlier results. Evidence excerpts were checked against the pinned files. To assess rating sensitivity, we also retained the original grades when all three scored documents matched the landing versions. This gives a second AI assessment without measuring human agreement.
-
-\paragraph{GitHub review feedback.}
-We took all validated implementations with a recorded GitHub PR number in the 50-package cohort. On December 15 we retrieved submitted reviews and inline review threads through GitHub. We counted each thread once using its opening comment, and counted only activity through the merge timestamp. We matched Markdown paths within the focal OpenSpec change directory to the package and source or test paths to the reviewed implementation scope. Whole-PR review submissions establish review activity. Only inline paths identify which artifact received feedback. We also repeated the original five-PR feasibility check and report its counts separately because that sample was purposive and used source and test paths across the PR.\footnote{\href{https://docs.github.com/en/rest/pulls/comments\#list-review-comments-on-a-pull-request}{GitHub review-comment documentation}. The per-PR ledger is listed in the reproduction appendix.}
+For RQ2, our plan was to look at implementation pull requests with inline feedback on both the spec and the code it described. We would use the file paths and the original implementation diff to connect each opening review comment to either the spec or its code and tests. We could then compare what reviewers asked for within each PR, for example whether a spec comment asked for clearer requirements while a code comment pointed out an incorrect behavior or a missing test. Pairing the two within the same PR kept the discussion tied to the same feature. We counted submitted reviews to see how much review activity there was and used comments attached to the focal files to decide whether we had a pair.
 
 \section{Results}
 
-\subsection{Most spec grades were high}
+\subsection{Grades and verified repairs}
+
+The overall grade averaged 4.62 out of 5 across all 500 specs. Table~\ref{tab:rubric} shows that the model gave most specs a 5 for clarity, specificity, and traceability, whereas testability scores were spread more widely. Even after averaging all four categories, 230 of the 500 specs had an overall grade of 5.00. This left us with many tied grades going into the comparison.
 
 \begin{table}[H]
-\centering\small
-\captiontable{Scoring outcomes by configuration. Means and perfect-score counts use accepted grades. Flags can occur on an accepted row.}
-\label{tab:grading}
-\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\centering
+\caption{Rubric score distribution for the 500 graded specs}
+\label{tab:rubric}
+\begin{tabular}{lrrrrrr}
 \toprule
-Configuration & Accepted & Mean / 5 & Perfect & Flagged \\
+Rubric category & 1 & 2 & 3 & 4 & 5 & Mean \\
 \midrule
-Original rubric, Batch 1 & 47/50 & 4.71 & 23 & 33 \\
-Original rubric with human examples, Batch 1 & 46/50 & 4.67 & 24 & 36 \\
-Strict rubric with human examples, Batch 1 & 44/50 & 4.52 & 21 & 39 \\
-Strict rubric with human examples, Batch 2 & 36/50 & 4.59 & 15 & 29 \\
+Clarity      &  0 &  3 &  4 &  45 & 448 & 4.88 \\
+Specificity  &  0 &  5 & 20 &  86 & 389 & 4.72 \\
+Traceability &  1 &  2 &  7 &  50 & 440 & 4.85 \\
+Testability  & 17 & 44 & 79 & 128 & 232 & 4.03 \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
-Table~\ref{tab:grading} summarizes acceptance and score distributions across the four runs. Adding human examples shifted the mean from 4.71 to 4.67 on the 44 jointly scored packages. Eight declined, four improved, and 32 were unchanged. Among the 41 packages with a grade under both the calibrated original rubric and the calibrated strict rubric, the mean moved from 4.65 to 4.55. Ten declined, two improved, and 29 were unchanged. The paired comparison limits the influence of changes in which packages passed validation. The results measure the grader's response to the prompts on these bundles. The team did not collect held-out human scores to estimate grading agreement.\footnote{Study materials. The four scoring CSVs listed in Appendix B contain accepted status, per-dimension scores, evidence fields, and errors.}
+Table~\ref{tab:fixes} shows the verified repairs by exact overall grade. Six of the nine specs with a verified repair had a grade of 5.00, which was also the largest grade group by far. There were 12 verified repairs in total because two specs had more than one. A zero in the table means that we recorded no verified repairs for that grade, and some of those specs had an incomplete search or no usable implementation link.
 
 \begin{table}[H]
-\centering\small
-\captiontable{Strict-rubric results by criterion. Each accepted package contributes one grade per criterion. The final two columns count grades of 5.}
-\label{tab:dimensions}
-\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\centering
+\caption{Verified follow-up fixes by overall spec grade}
+\label{tab:fixes}
+\small
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{rrrr}
 \toprule
-Criterion & Batch 1 mean & Batch 2 mean & Batch 1 at 5 & Batch 2 at 5 \\
+Overall grade & Graded specs & Specs with a verified fix & Verified fixes \\
 \midrule
-Clarity & 4.68 & 4.92 & 34/44 & 33/36 \\
-Specificity & 4.55 & 4.64 & 31/44 & 25/36 \\
-Traceability & 4.82 & 4.92 & 38/44 & 33/36 \\
-Testability & 4.05 & 3.89 & 21/44 & 16/36 \\
+5.00 & 230 & 6 & 8 \\
+4.75 & 104 & 1 & 1 \\
+4.50 &  47 & 0 & 0 \\
+4.25 &  43 & 0 & 0 \\
+4.00 &  19 & 0 & 0 \\
+3.75 &  26 & 1 & 1 \\
+3.50 &  15 & 1 & 2 \\
+3.25 &   6 & 0 & 0 \\
+3.00 &   5 & 0 & 0 \\
+2.75 &   0 & 0 & 0 \\
+2.50 &   2 & 0 & 0 \\
+2.25 &   0 & 0 & 0 \\
+2.00 &   2 & 0 & 0 \\
+1.75 &   0 & 0 & 0 \\
+1.50 &   1 & 0 & 0 \\
+\midrule
+\textbf{Total} & \textbf{500} & \textbf{9} & \textbf{12} \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
-Table~\ref{tab:dimensions} shows that testability stayed lowest in both strict batches and accounted for both grades of 1 in Batch 2. The two strict batches together accepted 80 of 100 packages, of which 36 received four grades of 5. Twenty packages failed evidence validation after retry, and 68 of the 80 accepted rows carried at least one evidence flag. These flags include normalization and close wording matches and, under the strict prompt, explained absences of evidence. The available grades show where the model distinguished packages and where its scores compressed. They provide limited resolution for an association analysis.
+\subsection{Spec grades and follow-up fix signals}
 
-\subsection{How we found the first nine verified fixes}
+We used Spearman's rank correlation to look for a relationship in the larger scan. For this test, each spec had a binary outcome. We coded 1 for a verified fix or at least one qualifying unverified candidate, and 0 for a reviewed window with zero fixes or a scan with no qualifying signal. We excluded 273 specs without a usable implementation link. Of the 227 remaining specs, 154 were coded 1 (9 verified and 145 candidate-only) and 73 were coded 0 (9 completed windows and 64 screens with no qualifying signal). This gave us a test of whether higher grades were associated with finding a fix signal.
 
 \begin{table}[H]
-\centering\small
-\captiontable{Progressive coverage through November 16 in the same 50-package follow-up cohort. Each row shows corrections verified by the end of that pass.}
-\label{tab:passes}
-\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\centering
+\caption{Spearman correlations with a follow-up fix signal on 227 specs}
+\label{tab:correlations}
+\begin{tabular}{lrr}
 \toprule
-Collection pass & Validated links & Verified fixes & Complete counts \\
+Spec grade & Spearman ρ & Two-sided p-value \\
 \midrule
-GitHub metadata and public pages & 19 & 1 & 0 \\
-Temporary clones and targeted review & 19 & 3 & 0 \\
-Cached Git scan and independent review & 28 & 9 & 0 \\
+Overall grade & +0.017 & 0.797 \\
+Clarity       & −0.037 & 0.699 \\
+Specificity   & +0.028 & 0.685 \\
+Traceability  & −0.024 & 0.694 \\
+Testability   & +0.011 & 0.872 \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
-Table~\ref{tab:passes} tracks the same cohort over the three collection passes. The GitHub-first pass identified 19 validated links, with 16 ambiguous and 15 unmatched. It retrieved 1,410 merged PR records across the repository survey, but only 72 PRs had changed paths retrieved. Temporary clones made it possible to screen the 19 validated anchors locally. That pass found 439 candidate integrations and saved detailed evidence for 92 in the main cohort. The later cached run validated nine additional links through artifact history and patch review. The final 50 packages included 28 anchored, 18 awaiting implementation review in accessible repositories, and four with unavailable repositories.\footnote{Study materials. \artifact{outputs/followup_fix_detection_2026-11-16/followup_summary.md}, \artifact{outputs/rq1_clone_review_2026-11-16/SUMMARY.md}, and the final cached scan's \artifact{scan_summary.json} and \artifact{spec_status.csv}.}
+The overall grade had a very slight positive correlation with finding a fix or candidate. Clarity had the most negative correlation of the four categories, and its coefficient was still very close to zero. We used average ranks for ties and estimated the two-sided p-values with 99{,}999 permutations. None of the correlations were statistically significant. The positive coefficient for overall grade gives us little reason to think that higher grades predict more fixes, and we also do not have enough evidence to say they predict fewer.
 
-The November scan gave us 1,855 leads. We verified nine repairs across nine specs, four in PRs and five in standalone commits. We ruled out 50 leads, left five ambiguous after review, and had 1,791 still to check. Appendix~\ref{sec:first-nine} lists what connected each of the nine fixes to its spec. At that point 13 of the 28 linked specs had reached day 180, and we still had no complete window counts. Twenty-seven specs had both an accepted grade and a validated implementation link.
+\subsection{Review feedback on specs and code}
 
-\textbf{Why we counted TypeMD.} PR \#254 added template rows to the type editor. The existing delete shortcut skipped those new rows. Issue \#317 described the exact problem and pointed back to the template feature. PR \#337 fixed deletion for those rows and added tests for deleting and canceling. The issue gave us the lead, and the two patches and the tests showed that the repair belonged to the feature we were following.\footnote{\href{https://github.com/typemd/typemd/pull/254/files}{Original TypeMD PR}, \href{https://github.com/typemd/typemd/issues/317}{issue \#317}, and \href{https://github.com/typemd/typemd/pull/337/files}{fix PR and tests}.}
-TypeMD PR \#254 introduced template rows with negative sentinel IDs. The existing delete handler ignored negative values, which made the delete key ineffective for those new rows. Issue \#317 documented the failure. PR \#337 introduced a template-specific deletion path and regression tests. The review could establish which landing added the failing case and how a later change corrected it.\footnote{TypeMD, \href{https://github.com/typemd/typemd/pull/254/files}{implementation PR \#254}, \href{https://github.com/typemd/typemd/issues/317}{issue \#317}, and \href{https://github.com/typemd/typemd/pull/337/files}{corrective PR \#337}.}
-
-\textbf{Why we left out a LazySSH change.} A later list-command fix looked relevant. We checked the version from before the spec's implementation and found that the problem was already there. That repair belonged to older code.\footnote{Study materials. \artifact{outputs/rq1_clone_review_2026-11-16/independent_adjudications.json}.}
-A later LazySSH change appeared to repair a list-command defect associated with a focal specification. The history review found that the faulty behavior was already present before the focal implementation, which excluded the change from the correction count. The example shows why checking the earlier version changes the outcome label.\footnote{Study materials. \artifact{outputs/rq1_clone_review_2026-11-16/independent_adjudications.json}.}
-
-\paragraph{When the fixes showed up.}
-Seven of the first nine verified repairs landed in the first 30 days. One landed between days 31 and 90, and one landed on day 174. Later leads were rarely verified in our records. We reviewed 46 of 665 leads in the first 30 days and just 7 of 589 from days 91 to 180. That difference makes it hard to tell if later changes were actually less related to the spec. A late unverified lead could be unrelated, or it could still be waiting for review.
-
-\subsection{How well the scanner picked out fixes}
-
-In the separate feasibility pilot, six implementations were confirmed from eight purposively selected packages. After candidate review and deduplication, the six-implementation pilot had five verified fixes, 265 unrelated changes, and seven ambiguous records. Two packages had scoped zeros under that pilot search. Four retained missing full-window counts. Those five fixes were outside the 50-package follow-up cohort.
-
-A ten-implementation benchmark completed local history screening in a median of 1.82 seconds per case, including a sample patch fetch and cleanup. That time excludes exhaustive candidate attribution. A replay on known controls recovered four of five known fixes using the original path scope. Widening the scope recovered the missed fix but grew one repository's queue from 168 to 641 without another labeled fix there.
-
-Of the five confirmed cases among the 13 model controls, the raw model proposed four as confirmed and proposed two other controls as confirmed. Requiring exact changed lines held back the two other calls and three known fixes, leaving one confirmed proposal. Median model inference was 26.62 seconds per candidate in the associated 21-candidate run. In a subsequent batch of 25 candidates, the model proposed eight confirmations before the quote check and one after it. The eight positive proposals yielded no new confirmed fix under independent review. The control sample was enriched with known fixes and hard negatives, so these counts describe the evaluated cases. They support using the model to prioritize review while retaining independent patch adjudication.\footnote{Study materials. \artifact{research/rq1_followup_verification/SUMMARY.md}, \artifact{outputs/rq1_clone_benchmark_2026-11-16/BENCHMARK.md}, the clone review's \artifact{review_metrics.json} and \artifact{retrieval_scope_check.json}, and the later batch's \artifact{followup_model_review.csv}.}
-
-
-\subsection{Initial December follow-up audits}
-
-In the initial December 11 review, 21 of the 28 validated implementation links had reached day 180. We completed eleven searches, prioritizing shorter histories and cases with existing repair evidence. We verified that each anchor was reachable on the current public integration branch, enumerated its non-shallow first-parent history, and reconciled GitHub PRs merged to that target branch with the Git history. We inspected potential corrections using changed paths and focal code, then applied the attribution rule to distinct corrective integrations. The continuation screened 502 landings across eight additional windows. We also screened all 57 remaining prepared candidates. Manual review rejected 56 and held one sidebar change open because the proposal and design gave conflicting guidance.
-
-\begin{table}[H]
-\centering\small
-\captiontable{Completed 180-day windows. A zero denotes no attributable fix observed on the designated branch. An asterisk marks a grade on text that differed from the specification package at landing.}
-\label{tab:later-audit}
-\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
-\toprule
-Implementation & Landings & Merged PRs & Fixes & Mean grade \\
-\midrule
-Zero Meeting System & 0 & 0 & 0 & 5.00 \\
-The Furnace & 16 & 2 & 1 & 5.00 \\
-Ormstunga & 123 & 46 & 0 & 5.00 \\
-M365 Copilot Game & 1 & 0 & 0 & 5.00 \\
-LazySSH & 11 & 11 & 0 & 4.00$^{*}$ \\
-Bluetti Connector & 12 & 0 & 0 & 4.25 \\
-SDD Parcial 1 (backend) & 59 & 0 & 1 & 4.50 \\
-Overmind & 62 & 0 & 1 & 5.00 \\
-Story Spec & 65 & 0 & 0 & 5.00$^{*}$ \\
-Card Game Simulator & 158 & 141 & 1 & 4.00 \\
-EDM & 134 & 0 & 2 & 4.00 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The completed windows contain six fixes across five implementations. We newly verified that EDM's default audio detector failed with its locked dependencies. Commit \artifact{cc57a8d} restored a missing SciPy binding and repaired the failing kernel with those versions. This is separate from the earlier parallel cache fix. This initial December review brought the cohort lower bound to twelve verified fixes.\footnote{\href{https://github.com/crsmithdev/edm/commit/cc57a8d6841205669b51d409c8c1f2b1af64a8e4}{EDM compatibility correction}, \href{https://pypi.org/project/msaf/0.1.80/}{MSAF 0.1.80}, and \href{https://docs.scipy.org/doc/scipy/release/1.13.0-notes.html}{SciPy namespace change}.}
-
-The first eleven completed windows included nine grades on matching landing text. The LazySSH design and proposal and the Story Spec task list differed from the original scoring inputs. In the final pass we reviewed the landing versions of those two packages along with the rest of the elapsed cohort.
-
-\subsection{Fixed-order review and comparison of landing grades}
-
-We completed the ten remaining elapsed windows in landing-date order. Table~\ref{tab:fixed-order} lists their results. The search screened 4,109 first-parent landings and reconciled 1,437 merged PR records. Of 34 PRs whose merge SHA was absent from the first-parent list, 32 were nested in reviewed integrations. The other two historical PRs had retrievable patches in unrelated areas and were examined separately.
-
-\begin{table}[H]
-\centering\small
-\captiontable{The ten windows completed in the fixed-order review, with the separate AI assessor's mean grade on the landing text.}
-\label{tab:fixed-order}
-\begin{tabularx}{\linewidth}{@{}rYrr@{}}
-\toprule
-Order & Implementation & Fixes & Mean grade \\
-\midrule
-1 & Zotero Skills & 0 & 4.00 \\
-2 & AI-NovelFlow & 2 & 4.25 \\
-3 & TypeMD & 1 & 4.50 \\
-4 & Pi Agent Dashboard & 1 & 4.50 \\
-5 & OpenCandle & 0 & 5.00 \\
-6 & OPM Operator & 1 & 4.25 \\
-7 & Agentic CodeOps & 1 & 5.00 \\
-8 & Lushtext & 0 & 4.75 \\
-9 & NearYou & 0 & 5.00 \\
-10 & Hagimi Monitor & 1 & 3.75 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The fixed-order review verified two additional corrections. In AI-NovelFlow, the new audio polling path passed an event payload dictionary to a text field used for task failures. With the original code, an isolated check reproduced SQLite's binding error using the upstream event shape. PR \#16 converts the payload to text. Hagimi Monitor's original sidebar placed visibility switches inside rows used for navigation, contrary to its task for putting switches in the detail pane. The next settings implementation documented the click and focus conflict, made the sidebar rows labels, and restored the switches to the detail pane. The later heading removal affected the replacement sidebar and was excluded. The completed windows now contain 13 fixes across 11 implementations. The lower bound across the 50-package cohort is 14 fixes.\footnote{\href{https://github.com/qzw881130/AI-NovelFlow/pull/16/files}{AI-NovelFlow PR \#16}, \href{https://github.com/Comfy-Org/ComfyUI/blob/0bfb936ab46377d1d5faf8c46ff19d0c6f91a04e/execution.py}{Upstream event construction}, and \href{https://github.com/Acerola-1/hagimi-monitor/commit/72852bf00205591f841c696c8c09b35ae63e4703}{Hagimi Monitor settings revision}.}
-
-Table~\ref{tab:landing-grade-comparison} retains the earlier split at the rubric ceiling. A package counts in the numerator when its implementation had one or more fixes. The direction is consistent on the 18 packages with original scores on identical text. The size of the difference changes with the assessor. On those 18 packages, the two assessors agreed on 54 of 72 individual grades and on all four grades for seven packages. The lowest agreement was for specificity (10 of 18). For example, the second assessor lowered EDM's clarity grade because the landing proposal named MSAF as the primary detector while the design named Allin1.
-
-\begin{table}[H]
-\centering\small
-\captiontable{Implementations with at least one attributable fix, grouped by average grade. The 18-package rows use the same cases to show sensitivity to the grader.}
-\label{tab:landing-grade-comparison}
-\begin{tabularx}{\linewidth}{@{}Yrr@{}}
-\toprule
-Grading basis & Grade 5 & Below 5 \\
-\midrule
-Separate AI grade on landing text, all 21 cases & 2/7 & 9/14 \\
-Original grade, 18 matching cases & 5/11 & 5/7 \\
-Separate AI grade, same 18 cases & 2/6 & 8/12 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{RQ2. We found no paired reviews in the linked PRs}
-
-Of the 28 validated implementations, 11 had a recorded GitHub PR number and 17 were tracked in our ledger by commit without a PR number. Table~\ref{tab:review-coverage} shows how much review evidence those 11 PRs supplied. Four PRs accounted for 18 submitted reviews, but only two PRs had file-level threads. Of the four threads attached to source or test files, just one touched a focal implementation file and its opening comment came from an automated reviewer. The other three touched code outside the adjudicated scope of the focal change. Zero threads touched a focal spec. Even including automated reviewers, zero PRs supplied a matched spec--code pair.
-
-\begin{table}[H]
-\centering\small
-\captiontable{GitHub review coverage for validated implementation PRs. Thread counts use the opening comment of each thread.}
-\label{tab:review-coverage}
-\begin{tabularx}{\linewidth}{@{}Yr@{}}
-\toprule
-Measure & Count \\
-\midrule
-Validated implementation PRs checked & 11 \\
-PRs with at least one submitted review & 4 \\
-Submitted reviews & 18 \\
-PRs with at least one inline thread & 2 \\
-Inline threads on any PR file & 6 \\
-Inline threads on the focal specification & 0 \\
-Inline threads on focal implementation code or tests & 1 \\
-PRs with inline threads on both focal artifacts & 0 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-In the separate five-PR feasibility check, one PR had inline feedback on both a spec and PR code. It accounted for all 33 inline threads in that check. Five were on spec files, 27 on source or test files, and one on configuration. Excluding known automated reviewer accounts and the PR author left two opening comments on the spec and two on code, all within that one PR. The counts establish that such feedback can be collected. They provide no cross-PR comparison of feedback types.\footnote{\href{https://github.com/canonical/identity-platform-login-ui/pull/907}{Mixed-feedback example, Canonical PR \#907}.}
-
-\subsection{RQ1. The 500-spec scan showed almost no relationship}
-
-The scan in our presentation flagged 11,496 changes across 203 specs. Nine of the 500 graded specs had at least one verified fix, and 145 more had a possible fix. Nine had a complete window with zero fixes, and 64 had no qualifying signal. The other 273 had no usable implementation link. In those cases our records could not establish where the code landed.
-
-For Spearman's rank correlation, we grouped verified fixes and candidates as yes. Zero fixes and no qualifying signal made up the no group. We excluded the 273 specs without a usable link. The remaining 227 gave ρ = +0.017 for the overall grade (p = 0.797, two-sided permutation test). Clarity (−0.037), specificity (+0.028), traceability (−0.024), and testability (+0.011) were also close to zero. Most yes cases were still candidates, and most no cases were scans with no qualifying signal and an incomplete review. The result describes what we found in the scan.
-In the first close review of this larger scan, we checked 27 flagged changes and verified three repairs for one spec. The other verified cases came from earlier reviews.
+We checked 11 PRs where we had validated the implementation link. Four of the PRs had a submitted review, with 18 reviews altogether. There were six inline threads across two PRs. One thread was on code or tests tied to the implementation, and it came from an automated reviewer. Zero were on the spec files we were following. That gave us zero PRs with paired spec and implementation comments in this set. Since we had no matched pairs to compare, we put the remaining time into RQ1, where we could still review more candidate fixes.
 
 \section{Discussion and threats to validity}
 
-\subsection{Why we cannot infer that better specifications lead to fewer fixes}
+One possible reason a higher-quality spec could show more fix signals is that the team may have already put more effort into that change. If developers keep paying attention to an implementation, they may be more likely to notice a bug, discuss it in an issue, and make a follow-up patch. Bigger changes may also leave more room for something to go wrong. We did not measure implementation size or how much attention a feature received, so we cannot tell whether either explanation applies to what we saw. The overall coefficient was only +0.017 and the p-value was 0.797, so we cannot read much into the direction of the correlation.
 
-In the smaller 50-spec audit we could link 28 specs to code and got 21 with both a full 180-day review and a grade on the text at landing. The top grade group had fixes in two of seven cases. The group below it had fixes in nine of fourteen. When we scored the same text with the two graders on 18 cases, the size of that gap changed. Seven linked specs had shorter windows and 22 had no validated link.
+Clarity may be the most useful category when someone has to judge whether the code followed the spec. If the goal is easy to understand, it is easier to explain what the implementation was supposed to do and whether a later patch corrected a failure to do it. That was helpful during review, but clarity's correlation of −0.037 and p-value of 0.699 give us little evidence that clearer specs actually needed fewer repairs. The model gave clarity a 5 on 448 of the 500 specs, so our scores offered limited variation for testing that idea. We also did not collect enough independent human grades to measure how well the model agreed with people outside the calibration examples.
 
-The graders sometimes gave different ratings to the same spec. We also did not measure how much code each spec led to. Larger changes may create more things to fix, and more active repositories may make fixes easier to see. With the evidence we had, we could not tell whether better specs generally lead to fewer fixes.
+Our biggest oversight was assuming that the dataset would give us enough complete cases to answer questions we had seen on the SpecMine challenge page. SpecMine was a good way to find specs, but connecting each one to a specific code change meant working through a lot of text across spec files, source code, PR discussions, and Git history. Some specs appeared to have been abandoned, and for many others we could not find any code we could confidently trace back to them. We cannot tell how many of those ideas never shipped and how many shipped in a way that we could not recover. Running a local model on that much text also took longer than we expected, which cut into the time we had to check implementation links and follow-up candidates.
 
-\subsection{Validity threats and mitigations}
-
-\textbf{Construct validity.}
-The four grades are rubric-specific measures. They can reward a well-documented package and may miss requirements that a project expert would recognize as vague. We preserved document versions, score explanations, and evidence excerpts, reported the four dimensions, and compared prompts on the same packages where possible. Before a predictive study, the graded artifacts should be pinned to versions available at implementation. Archived text may reflect later edits. A future study should obtain blind human ratings on a held-out sample and report dimension-level ordinal agreement.
-
-\textbf{Internal validity.}
-A large merge can contain multiple changes, and a later patch can touch the same files while repairing a different behavior. We used task-to-code alignment, landed-history checks, and comparisons with both parent versions to establish attribution. The review also preserved ambiguous cases. Static review of upstream patches and tests may still miss intervening changes or behavior that only reproduces in a specific environment.
-
-\textbf{Conclusion and external validity.}
-A path-based screen can miss fixes on another branch, through a modified rename, or in a different file. We used pinned branches, exact renames, and selective PR and issue lookups and measured the cost of expanding the path scope on known controls. The project sampled complete OpenSpec bundles and depended on publicly accessible GitHub history. SpecMine omits inline review comments, and linked GitHub review evidence was sparse. The review counts describe the 11 PRs we could link to validated implementations with recorded PR numbers. The mixed-feedback pilot reflects one purposively selected PR, where reviewer practices may differ from those in the wider corpus. The results are specific to these packages, histories, and model settings. The narrow pilot and curated controls support feasibility and method checks, with limited grounds for extrapolation to other tools or repositories.
+The 500 grades can make the study look larger than the evidence we had for either question. More than half of the specs had to be excluded from the correlation, and most of the positive results among those remaining were candidates that still needed review. A screen with no signal could miss a repair, just as a shared file could give us a false lead. Checking the original and corrective patches gave us stronger evidence for the cases we could verify. There were too few of those cases, and too many gaps in coverage, to draw a conclusion about the relationship between spec quality and repair frequency.
 
 \section{Conclusion}
 
-We graded 500 specs, but connecting a grade to the code and its later repairs took more work. The big scan showed almost no relationship between grades and fix signals. A fix counted when we could trace the behavior from the spec and original change to the later repair. By December 11, the smaller audit had 21 complete windows and evidence for 14 repairs across the original 50 specs. For review feedback, we had no matched pairs among the 11 linked PRs. A bigger comparison needs more complete histories and a way to account for the size of the changes.
+We graded 500 OpenSpec packages and traced 12 repairs back to implementations of nine specs. We could show why individual changes counted when the history connected the spec, the original code, and the repair, but the broader scan gave us no statistically significant evidence that higher spec grades predict fewer follow-up fixes. We also had no paired spec and code review threads in the 11 linked PRs we checked. If we continued this project, we would start with specs that already have a traceable implementation and a full follow-up window, then account for the size of each change. For the review question, we would check for paired comments before committing to a larger comparison.
 
-\begin{thebibliography}{9}
-\bibitem{challenge} MSR 2027. \emph{Mining Challenge}. \href{https://2027.msrconf.org/track/msr-2027-mining-challenge}{Challenge description and research directions}.
-\bibitem{agarwal} Shyam Agarwal, Anmol Singhal, Andrew Macvean, Bogdan Vasilescu, and Travis Breaux. 2026. \emph{Spec-Driven Development as Prescribed and as Practiced}. arXiv:2608.25202, version 5. \href{https://arxiv.org/abs/2608.25202v5}{Preprint}.
-\bibitem{zenodo} SpecMine. 2026. \emph{SpecMine v1.0}, July 2026 snapshot. Zenodo. Dataset archive identified by the \href{https://2027.msrconf.org/track/msr-2027-mining-challenge}{Mining Challenge}. \href{https://doi.org/10.5281/zenodo.22102779}{DOI 10.5281/zenodo.22102779}.
-\bibitem{montgomery} Lloyd Montgomery, Davide Fucci, Abir Bouraffa, Lisa Scholz, and Walid Maalej. 2022. Empirical research on requirements quality: a systematic mapping study. \emph{Requirements Engineering} 27, 183--209. \href{https://doi.org/10.1007/s00766-021-00367-z}{DOI 10.1007/s00766-021-00367-z}.
-\bibitem{kalliamvakou} Eirini Kalliamvakou, Georgios Gousios, Kelly Blincoe, Leif Singer, Daniel M. Germán, and Daniela Damian. 2014. The promises and perils of mining GitHub. \emph{Proceedings of the 11th Working Conference on Mining Software Repositories}, 92--101. \href{https://doi.org/10.1145/2597073.2597074}{DOI 10.1145/2597073.2597074}.
-\bibitem{sliwerski} Jacek Śliwerski, Thomas Zimmermann, and Andreas Zeller. 2005. When do changes induce fixes? \emph{Proceedings of the 2005 International Workshop on Mining Software Repositories}, 1--5. \href{https://doi.org/10.1145/1082983.1083147}{DOI 10.1145/1082983.1083147}.
-\end{thebibliography}
+\section{Replication package}
+
+The GitHub package includes the scoring and follow-up scripts, saved grades, candidate and review records, and the source of this report. The README explains how to install the dependencies, obtain the SpecMine release, and rebuild the report tables and the presentation chart from the saved data. It also explains how to run the grading and screening stages with Ollama and local Git history. \href{https://github.com/jneto508/specmine}{SpecMine replication package on GitHub}.
 
 \clearpage
 \appendix
 \section{Contributions statement}
 
-\emph{These are the calibration contributions we have records for. The team still needs to confirm the rest.}
-
 \begin{itemize}
-\setlength{\itemsep}{1pt}
-\item \textbf{Alexandre Banos.} Rated five OpenSpec packages for the human calibration set and recorded criterion-level judgments. \emph{[Add confirmed analysis, implementation, or writing responsibilities.]}
-\item \textbf{Declan Daley.} Rated two OpenSpec packages for the human calibration set and recorded criterion-level judgments. \emph{[Add confirmed analysis, implementation, or writing responsibilities.]}
-\item \textbf{Joshua Neto.} Rated five OpenSpec packages for the human calibration set and recorded criterion-level judgments. \emph{[Add confirmed analysis, implementation, or writing responsibilities.]}
+  \item \textbf{Alexandre Banos} outlined the stages of the data pipeline and evaluated the quality of the model's grades and decisions.
+  \item \textbf{Declan Daley} wrote the report and ran the statistical analysis used to draw our conclusions.
+  \item \textbf{Joshua Neto} wrote scripts for the pipeline and ran the tests on his PC, which had the fastest hardware available to the team.
+  \item \textbf{All three} worked together on the grading rubric and made the slides for the project presentations.
 \end{itemize}
-
-\section{Reproduction inputs}
-
-\textbf{Dataset inventory and cohort selection.}
-Use the July 2026 v1.0 Parquet release and \artifact{research/specmine_analysis.sql} for the directory-based audit. The scoring inputs are \artifact{outputs/spec_units.jsonl} and \artifact{outputs/spec_units_batch2.jsonl}. Join grades to bundles by package ID and document hash.
-
-\textbf{Tables \ref{tab:grading} and \ref{tab:dimensions}.}
-Use the \artifact{spec_scores.csv} files in \artifact{outputs/no_thinking_approximate}, \artifact{outputs/no_thinking_approximate_human_calibrated}, \artifact{outputs/no_thinking_approximate_human_calibrated_strict_rubric}, and \artifact{outputs/strict_rubric_batch2}. Count \artifact{success} and \artifact{cached} rows as accepted, average their scores, and count flags and perfect grades among the accepted rows. Compare prompts by the intersection of accepted package IDs.
-
-\textbf{Table \ref{tab:passes} and correction counts.}
-Use the API run's \artifact{run_metrics.json}, clone review's \artifact{per_specification_results.csv}, and final cached Git run's \artifact{spec_status.csv}, \artifact{scan_summary.json}, and \artifact{followup_candidates.csv}. The saved adjudications support each verified case. The frozen evidence and replay code for the separate pilot are under \artifact{research/rq1_followup_stage2} and \artifact{research/rq1_followup_verification}. Setup and replay documentation are in \artifact{README_PIPELINE.md}, \artifact{WINDOWS_SETUP.md}, and the individual run directories. \emph{[Add the course-staff-accessible Git repository URL and confirm the final cached-run ledgers are included.]}
-
-
-\textbf{December 11 audits.} Use \artifact{outputs/followup_review_2026-12-11/window_outcomes.csv} for the initial outcomes. In \artifact{outputs/followup_continuation_2026-12-11}, \artifact{completed_windows.csv}, \artifact{landing_adjudications.csv}, and \artifact{coverage_evidence.json} give the counts, decisions, and search evidence.
-
-\textbf{Fixed-order review and landing grades.} In \artifact{outputs/followup_fixed_order_2026-12-11}, \artifact{window_audit.csv} and \artifact{branch_search_evidence.json.gz} record search coverage. \artifact{candidate_adjudications.csv} and \artifact{landing_grade_evidence.json} give attribution and grading evidence. \artifact{paired_results.csv} and \artifact{comparison_summary.json} reproduce the comparison.
-
-\textbf{GitHub reviews.} In \artifact{outputs/rq2_review_coverage_2026-12-15.csv}, sum the \artifact{validated_implementation} rows for Table~\ref{tab:review-coverage}. A paired PR has positive counts in both matched thread columns. The ledger links to the PRs and threads. See \artifact{research/PILOT_FINDINGS.md} for purposive pilot selection.
-
-\textbf{Larger cohort.} See the \artifact{spec_status.csv} and \artifact{candidate_review_batch_01.csv} under \artifact{outputs/final_pass_1000/parallel_followups}. The presentation graph and its per-spec CSV are in \artifact{outputs/graphs}.
-
-\clearpage
-\section{What we checked for the first nine fixes}
-\label{sec:first-nine}
-
-These nine repairs come from the November review of the 50-spec cohort. The links open the original change and the later fix.
-
-\begin{table}[H]
-\centering\small
-\captiontable{Evidence for the first nine verified repairs.}
-\begin{tabularx}{\linewidth}{@{}p{1.28in}Y@{}}
-\toprule
-Project & What connected the fix to the spec \\
-\midrule
-Pi Agent Dashboard & The branch picker tried to read a commit in a freshly initialized repo. A check in an empty repo reproduced the failure. The later patch handles that empty state. \href{https://github.com/BlackBeltTechnology/pi-agent-dashboard/commit/ba95a9bb4445922b1c2d423cd22a08ddc113c943}{Original change} and \href{https://github.com/BlackBeltTechnology/pi-agent-dashboard/commit/3f04778a723e3b3d5d95ac57619d293fdeafc368}{fix}. \\
-EDM & The new audio analysis detector used a shared default cache. The fix message describes corruption with parallel workers, and the patch gives each worker a separate cache. \href{https://github.com/crsmithdev/edm/commit/24d0992771a9d47c9171aaa9c431843be18687b8}{Original change} and \href{https://github.com/crsmithdev/edm/commit/1df0f66bc7217a6d1952425a635f8154c1e308c3}{fix}. \\
-Slidev & The paste-image feature applied its image path rule too widely. The later message identifies layout-image warnings and the patch limits the rule to slide content. \href{https://github.com/codeurjc/codeurjc-slidev/commit/82226939866d553c37c1312e3df6d365590f3f4e}{Original change} and \href{https://github.com/codeurjc/codeurjc-slidev/commit/b487246d889b97225cdcbb158f76f03343cbd9d9}{fix}. \\
-Overmind & The new optional step wrongly marked successful partial work as unfinished. The patch changes that check and adds a test with one changed map and one unchanged map. \href{https://github.com/yasdef/yasdef-overmind/commit/dc26806e2fc120535bf4cff530f0a20952cf650a}{Original change} and \href{https://github.com/yasdef/yasdef-overmind/commit/bf785049d55f6bbeabb631a8079239a075b255c8}{fix}. \\
-TypeMD & The template feature added rows the delete shortcut skipped. A linked issue describes that exact behavior, and the fix adds deletion support and tests. \href{https://github.com/typemd/typemd/pull/254}{Original change} and \href{https://github.com/typemd/typemd/pull/337}{fix}. \\
-Card Game Simulator & The original PR changed how card backs were saved. The subsequent patch and tests show the primary card could be restored again. We counted that restoration once. \href{https://github.com/finol-digital/Card-Game-Simulator/pull/443}{Original change} and \href{https://github.com/finol-digital/Card-Game-Simulator/pull/444}{fix}. \\
-AI-NovelFlow & The original change mapped two voice workflows to each other's files. We checked what the files did and how the loader picked them. The follow-up fixes the mappings. \href{https://github.com/qzw881130/AI-NovelFlow/pull/14}{Original change} and \href{https://github.com/qzw881130/AI-NovelFlow/pull/19}{fix}. \\
-Agentic CodeOps & The new evidence builder counted empty snippets as included. The fix skips them and tests empty, whitespace-only, and mixed input. \href{https://github.com/szzzzzz111/agentic-codeops/commit/c5ec1ff747956538c1d682843a3c413ea021b711}{Original change} and \href{https://github.com/szzzzzz111/agentic-codeops/commit/6b19a805373ceaad2f4101162a7fedbf842b23ea}{fix}. \\
-OPM Operator & The original PR added the drift check. A linked issue, the corrective patch, and the accompanying tests trace the later repair to that same check. \href{https://github.com/open-platform-model/opm-operator/pull/1}{Original change} and \href{https://github.com/open-platform-model/opm-operator/pull/265}{fix}. \\
-\bottomrule
-\end{tabularx}
-\end{table}
 
 \end{document}

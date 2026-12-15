@@ -73,15 +73,15 @@
     "path": "outputs/SpecMine_Final_Report.pdf",
     "source": "outputs/SpecMine_Final_Report.pdf",
     "selection": "Updated report PDF",
-    "sha256": "c829f49a1567622bd4a0750043968373ab1789dc905e21846cd29990925507f7",
-    "bytes": 159538
+    "sha256": "f60ae370ac93b88118eafe48544cf467184fa4b0599f4e2e51eb4e5f9330412a",
+    "bytes": 89663
   },
   {
     "path": "outputs/SpecMine_Final_Report.tex",
     "source": "outputs/SpecMine_Final_Report.tex",
     "selection": "Updated report LaTeX source",
-    "sha256": "3898a4e7f68e9af96820b9350394755a6a869960470e280ddc82708dd841a9b5",
-    "bytes": 43644
+    "sha256": "200a1336989d6485e5305a941019e56dfc75983a2320404980ea221218492319",
+    "bytes": 16800
   },
   {
     "path": "outputs/dataset_inspection.md",

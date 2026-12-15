@@ -331,10 +331,44 @@ def correlations(specs, outcomes):
             for label, coef, p in zip(("Overall grade", *METRIC_LABELS), observed, probabilities, strict=True)]
 
 
+def report_grade_tables(specs, dest):
+    rubric_rows = []
+    for metric, label in zip(METRICS, METRIC_LABELS, strict=True):
+        scores = [int(Decimal(row[f"{metric}_score"])) for row in specs.values()]
+        counts = Counter(scores)
+        rubric_rows.append({"category": label, **{f"score_{n}": counts[n] for n in range(1, 6)},
+                            "mean": f"{mean(scores):.3f}"})
+    write_csv(dest / "report_rubric_distribution.csv", rubric_rows)
+
+    graded, with_fix, fixes = Counter(), Counter(), Counter()
+    for row in specs.values():
+        grade = spec_mean(row)
+        require(grade, Decimal(row["mean_grade"]), f"Mean grade for {row['spec_id']}")
+        repairs = set(json.loads(row["verified_fix_ids"] or "[]"))
+        require(len(repairs), number(row, "verified_fixes_found"), f"Verified repairs for {row['spec_id']}")
+        graded[grade] += 1
+        with_fix[grade] += bool(repairs)
+        fixes[grade] += len(repairs)
+
+    grades = [Decimal(quarter) / 4 for quarter in range(20, 5, -1)]
+    table = [{"grade": f"{grade:.2f}", "graded_specs": graded[grade],
+              "specs_with_verified_fix": with_fix[grade], "verified_fixes": fixes[grade]} for grade in grades]
+    total_graded = sum(graded.values())
+    total_with_fix = sum(with_fix.values())
+    total_fixes = sum(fixes.values())
+    require(sum(row["graded_specs"] for row in table), total_graded, "Grades in report table")
+    require((total_graded, total_with_fix, total_fixes), (500, 9, 12), "Report grade and repair totals")
+    totals = {"grade": "Total", "graded_specs": total_graded,
+              "specs_with_verified_fix": total_with_fix, "verified_fixes": total_fixes}
+    write_csv(dest / "report_verified_fixes_by_grade.csv", [*table, totals])
+    return {"overall_mean_grade": float(mean(graded.elements())), "verified_repairs": total_fixes}
+
+
 def final_scan(dest):
     path = OUTPUTS / "final_pass_1000/parallel_followups"
     specs = {r["spec_id"]: r for r in load_csv(path / "spec_status.csv")
              if r["grade_status"] in {"graded", "reused_strict_grade"}}
+    report = report_grade_tables(specs, dest)
     hits = Counter()
     candidates = load_csv(path / "followup_candidates.csv")
     for c in candidates:
@@ -386,7 +420,7 @@ def final_scan(dest):
     inferred = sum(state == "candidate_only" and specs[sid]["implementation_status"] == "inferred"
                    for sid, state in outcomes.items())
     plot_followups(series, dest / "figure_grades_and_followup", inferred)
-    return {"n_graded": len(specs), "candidate_records": len(candidates),
+    return {**report, "n_graded": len(specs), "candidate_records": len(candidates),
             "specs_with_any_candidate": len({r["spec_id"] for r in candidates}),
             "outcomes": dict(counts), "candidate_only_inferred": inferred,
             "class_1": sum(state in POSITIVE for state in eligible.values()),
@@ -439,7 +473,7 @@ def main():
                "december": dec_tables(dest), "review_feedback": review_table(dest),
                "final_scan": final_scan(dest), "supplementary": supplementary()}
     (dest / "report_results.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(f"Rebuilt 8 report tables, the presentation figure, and the Spearman analysis in {dest}")
+    print(f"Rebuilt the report tables, presentation figure, and supporting analyses in {dest}")
 
 
 if __name__ == "__main__":
