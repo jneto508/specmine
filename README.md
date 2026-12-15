@@ -2,11 +2,11 @@
 
 CS 520, Fall 2026 · Declan Daley, Joshua Neto, and Alexandre Banos
 
-This repository supports the final report, **Spec Quality and Follow-Up Fixes in SpecMine**, and the grade-versus-follow-up chart from the presentation. It contains the collection and grading scripts, the rubric, saved grades and review decisions, and the report source and PDF.
+We graded 500 OpenSpec packages and looked for follow-up fixes in GitHub history. This repository has the code and saved records behind the report and the presentation chart. [Final report (PDF)](outputs/SpecMine_Final_Report.pdf) · [LaTeX source](outputs/SpecMine_Final_Report.tex)
 
-## Replay the submitted results
+## Reproduce the report tables and chart
 
-Use Python 3.11 and open a terminal in this repository.
+Run these commands from the repository root with Python 3.11.
 
 **Windows PowerShell**
 
@@ -24,7 +24,7 @@ python3.11 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-The replay checks the bundled input hashes first. After dependency installation, it runs without Ollama, GitHub, or the full dataset download. The default output is `reproduced/`. Use `--output PATH` to write somewhere else.
+The script checks the saved input files and writes the results to `reproduced/`. After installing the Python dependencies, this step can run offline using just the files in this repo. The `--output PATH` option sets a different output folder.
 
 | Report or presentation result | File generated in reproduced/ | Saved input |
 |---|---|---|
@@ -36,19 +36,18 @@ The replay checks the bundled input hashes first. After dependency installation,
 | Overall mean grade and outcome totals | `report_results.json` under `final_scan` | Accepted grades and screening ledgers |
 | 500-spec presentation figure | `figure_grades_and_followup.png`, its PDF, and the chart CSVs | Saved grades and screening ledgers |
 
-The source of the report is `outputs/SpecMine_Final_Report.tex`. Use `tectonic outputs/SpecMine_Final_Report.tex` to build it, or open the included PDF. To check either worked example, look up TypeMD or LazySSH in `outputs/rq1_clone_review_2026-11-16/independent_adjudications.json`. The replay also rebuilds supporting CSVs for the earlier grading and 180-day window audits.
+To build the PDF from source, run `tectonic outputs/SpecMine_Final_Report.tex`. The earlier grading and 180-day window audits also have CSV outputs. The records for the TypeMD and LazySSH examples are in the [case decisions](outputs/rq1_clone_review_2026-11-16/independent_adjudications.json).
 
-### How we counted cases
+### What the results count
 
-- Grades use the average of four integer rubric scores. The 500 accepted grades include 57 reused grades on identical spec text and 443 specs graded in the final pass.
-- The larger scan uses a file overlap or a reference to the implementation along with corrective language. We leave out candidates the reviewer ruled unrelated. We count a zero only after a complete review of the 180-day window.
-- The rank correlation uses 227 specs. The positive group has 9 specs with a verified fix and 145 with an unverified candidate. The other group has 9 completed windows with zero fixes and 64 screens with no qualifying signal. We exclude 273 specs without a usable link. The code uses average ranks for ties and 99,999 two-sided permutations with seed 20261215.
-- Each inline thread is counted once using its opening comment. The review coverage table uses the 11 validated implementation PRs. The five-PR purposive pilot has its own label.
-- For a verified fix, the original patch must show what the spec introduced and the later patch must show the repair. Nine graded specs had a verified fix, with 12 distinct repairs in total. The verified-fix table counts recorded repairs at each grade, including rows where verified counts are zero and search coverage varies by spec.
+- We averaged the four rubric scores for each spec. We reused 57 grades where the spec text matched an earlier run and graded 443 more in the final pass.
+- A verified fix needed evidence in both patches. The original patch showed what the spec introduced, and the later patch showed the repair. We found 12 verified repairs across nine specs. We only recorded a zero-fix outcome after reviewing the full 180-day window.
+- For the correlation, we grouped the nine specs with a verified fix and the 145 with an unverified candidate. The other group had nine completed windows with zero fixes and 64 scans with no qualifying signal. We excluded 273 specs with no usable implementation link. The test uses average ranks for ties and 99,999 two-sided permutations with seed 20261215.
+- For review coverage, we counted the opening comment of each inline thread in the 11 PRs with a validated implementation link. The review ledger also labels the five PRs we checked in a separate pilot.
 
-## Get the full release and audit the input counts
+## SpecMine data
 
-Our raw input was the July 2026 SpecMine v1.0 Parquet release. Follow the SpecMine download on the [MSR 2027 Mining Challenge page](https://2027.msrconf.org/track/msr-2027-mining-challenge), which points to [Zenodo DOI 10.5281/zenodo.22102779](https://doi.org/10.5281/zenodo.22102779). A course-provided copy of the same release works too. Extract the Parquet files into `data/` at the repository root, or pass their directory with `--data`. The exact file names, sizes, and hashes are in `frozen/release_manifest.json`. We use the Parquet exports. The MySQL, CSV, and JSONL downloads are optional. See `LICENSE-SPECMINE.txt` for dataset attribution and the release license.
+We used the July 2026 SpecMine v1.0 Parquet release. For a run using the original data, extract the Parquet files into `data/` or pass their location with `--data`. The three files used by the release audit total about 1.6 GB. [SpecMine on Zenodo](https://doi.org/10.5281/zenodo.22102779) · [Release file names and hashes](frozen/release_manifest.json) · [Dataset license](LICENSE-SPECMINE.txt)
 
 The raw release audit needs `openspec_artifact_files.parquet`, `pr_files.parquet`, and `pull_requests.parquet`. With the virtual environment's Python, run:
 
@@ -56,7 +55,7 @@ The raw release audit needs `openspec_artifact_files.parquet`, `pr_files.parquet
 python -B release_tools.py audit --data data --output reproduced/dataset_audit.json
 ```
 
-This verifies the saved SHA-256 hashes and recomputes the release audit counts. The raw files are about 1.6 GB in total. The repo includes the derived scoring and review evidence needed for the quick replay. The saved Parquet audit is in `frozen/dataset_audit.json`.
+This verifies the file hashes and recomputes the counts from our [saved release audit](frozen/dataset_audit.json).
 
 To restore the exact grading text from the release, run:
 
@@ -68,7 +67,7 @@ This reconstructs the two earlier 50-spec batches and the 1,000-spec frozen coho
 
 ## Optional live runs
 
-The main replay is for reproducing the submitted numbers. Live model responses, API limits, and repository histories can change. A new candidate still requires evidence review to become a verified fix.
+The saved results are the basis for the report. A new run depends on the model responses and the GitHub history available at the time. New candidates still need to be checked against the original code change and the later patch.
 
 For live grading, install `requirements-final-pass.txt` and run [Ollama](https://ollama.com/) locally. Then obtain the model with `ollama pull gemma4:12b`. After restoring the grading inputs, use these commands with the environment's Python. The scorer uses the saved rubric and calibration files.
 
@@ -94,9 +93,14 @@ python -B src/followup_fix_detection.py --phase all --as-of 2026-11-16T05:00:00Z
 
 The separate six-implementation pilot can be rebuilt from its preserved metadata and decisions with `python research/rq1_followup_verification/build_results.py --output reproduced/pilot`. See the [pilot notes](research/rq1_followup_verification/SUMMARY.md). The larger December review folders retain candidate and branch inventories. The reported decisions come from the saved case-by-case review.
 
-## Files and submission
+## Repository contents
 
-`src/`, `research/`, `prompts/`, and `tests/` contain the pipeline, analysis, grading protocols, and tests. `outputs/` contains the report and saved inputs. `frozen/input_manifest.json` documents checksums and provenance. The package keeps the needed derived columns and evidence references. It omits downloaded repository clones, raw upstream artifacts, API response caches, and local credentials.
+| Path | Contents |
+|---|---|
+| `src/`, `prompts/`, `tests/` | Collection and grading code, rubric text used by the model, and tests |
+| `research/` | Early study protocol, pilot notes, and analysis scripts |
+| `outputs/` | Report, saved grades, follow-up decisions, and review counts |
+| `frozen/` | Input checksums and the file references used to recover spec text |
 
-Submit the [SpecMine repository link](https://github.com/jneto508/specmine) with the report and slides. Course staff need access to the repository to run the replay.
+The [early protocol](research/RESEARCH_PROTOCOL.md) records our original plan. The final report describes the four-part rubric and the analyses we used.
 

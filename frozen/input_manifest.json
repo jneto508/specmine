@@ -10,8 +10,8 @@
     "path": "FINAL_PASS.md",
     "source": "FINAL_PASS.md",
     "selection": "Copied",
-    "sha256": "88c827a2dff8860b5a465cb908042bf764f5d5b7f56dcf4580ea9d5e3cb9ef7b",
-    "bytes": 6607
+    "sha256": "15f9b3e042b60d4cf7bde859b96b2b248ea372b6b770dd5d511292471a9a18a9",
+    "bytes": 6407
   },
   {
     "path": "LICENSE-SPECMINE.txt",
@@ -577,8 +577,8 @@
     "path": "research/RESEARCH_PROTOCOL.md",
     "source": "research/RESEARCH_PROTOCOL.md",
     "selection": "Copied",
-    "sha256": "a70facbf654c109c430891cca442639077d08b3a203d477bbfd55ab582f67eaa",
-    "bytes": 11953
+    "sha256": "de07918a8649c9b932bfad08befaad7d05f91f1fdb490dce2c9e3b9148780961",
+    "bytes": 12127
   },
   {
     "path": "research/RQ1_FOLLOWUP_FIXES.md",

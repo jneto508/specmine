@@ -1,4 +1,6 @@
-# SpecMine study protocol (draft v1)
+# Early SpecMine study protocol
+
+This was our initial study plan. The [final report](../outputs/SpecMine_Final_Report.pdf) describes the four-category rubric, sample, and analyses used for the reported results.
 
 ## 1. Claims this release can and cannot support
 

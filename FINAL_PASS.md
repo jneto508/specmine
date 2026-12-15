@@ -1,14 +1,14 @@
 # SpecMine final pass
 
-Run these commands in the SpecMine project folder with Python 3.11 or newer, Git, the local Ollama app, and the existing `data` folder.
+The final pass uses Python 3.11, Git, Ollama, and the original SpecMine Parquet files. The [data section of the README](README.md#specmine-data) covers downloading the release and restoring the study's grading inputs. Run the commands below with the virtual environment's Python from the repository root.
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-final-pass.txt
-ollama list
-.\.venv\Scripts\python.exe -X utf8 -B src\run_final_pass.py all
+```sh
+python -m pip install -r requirements-final-pass.txt
+ollama pull gemma4:12b
+python -B src/run_final_pass.py grade --output outputs/live_final_pass --legacy-cache outputs/followup_cached_2026-11-16 --stop-after-grades 500
 ```
 
-The default model is `gemma4:12b`. If it is missing, run `ollama pull gemma4:12b` and make sure Ollama is running. On another platform, use the Python interpreter in your virtual environment.
+Ollama must be running during grading. The examples write new runs to `outputs/live_final_pass`, alongside the saved records in `outputs/final_pass_1000`.
 
 The GitHub scan works without credentials. Supplying a GitHub token via `GH_TOKEN` gives the read-only API requests a higher rate limit. Use the current shell's environment or an existing GitHub CLI login for credentials. The run records pagination caps, quota errors and unavailable repositories. Rerun after the quota recovers to continue those scans.
 
@@ -17,19 +17,19 @@ The GitHub scan works without credentials. Supplying a GitHub token via `GH_TOKE
 - Run `prepare` to build or reopen the 1,000-spec cohort and export the status sheet without starting Ollama or connecting to GitHub.
 - Run `grade` for scoring, `scan` for GitHub history, `triage` for the model's candidate review, and `report` to apply saved review decisions and regenerate the CSVs. Each phase uses the same `--output` folder.
 - Run `all` for scoring, GitHub history and candidate triage. Run the same command after an interruption. The cohort and observation date are fixed in `cohort.json`. Grades and Git screens are saved as they finish.
-- To pause after 500 accepted grades, run `grade --stop-after-grades 500` with the same output folder. The total includes reused and newly accepted grades. For an active run, press **Ctrl+C** once, wait for the command to exit, then resume with the option. The parent run saves the combined grade export and stops before the GitHub phase. Later, run `all` without the option to finish the cohort.
-- The default output folder is `outputs/final_pass_1000`. Use `--git-cache D:\SpecMine-Final-Git` to keep bare clones in a dedicated folder on another drive. Keep the same cache location on resume. The default uses a `git_cache` directory inside the output folder. A first run may take many hours and substantial disk space.
+- `--stop-after-grades 500` stops grading at 500 accepted grades, including reused grades. With `all`, leave off this option to run the full cohort through scoring, screening, and triage.
+- Bare clones go into `git_cache` under the run folder. `--git-cache PATH` points to a different folder. A first run may take many hours and substantial disk space.
 - To try a short run, add `--count 3 --output outputs/final_pass_smoke --triage-per-spec 1`. The main cohort stays in its own folder. Use `--triage-per-spec 0` for Git screening without candidate inference.
 
 ### Screen follow-ups while grading
 
 Start this in a second terminal in the project folder while the grader runs.
 
-```powershell
-.\.venv\Scripts\python.exe -X utf8 -B src\scan_live_followups.py --until-grades 500
+```sh
+python -B src/scan_live_followups.py --grade-run outputs/live_final_pass --legacy-cache outputs/followup_cached_2026-11-16 --until-grades 500
 ```
 
-The scanner reads committed accepted grades from the grading cache, adds prior strict grades, and screens each newly accepted spec. It writes separate status and candidate files under `outputs/final_pass_1000/parallel_followups` and exits when it has attempted the GitHub screen for the first 500 accepted specs. Read `scan_progress.json` for queue counts. The scanner uses Git and the GitHub API. Candidate inference remains a separate step so Ollama can keep grading. Rerun the same scanner command to reuse completed scans and retry blocked ones.
+The scanner reads committed accepted grades from the grading cache, adds prior strict grades, and screens each newly accepted spec. It writes status and candidate files in `parallel_followups` under the grading run folder and exits after attempting the first 500 GitHub screens. `scan_progress.json` records the queue counts. Candidate inference remains a separate step so Ollama can keep grading. Rerun the scanner command to reuse completed scans and retry blocked ones.
 
 ## What's in the cohort
 
