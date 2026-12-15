@@ -1,0 +1,11 @@
+{
+  "package_directories": 94092,
+  "complete_core_packages": 78416,
+  "complete_fetched_packages": 77907,
+  "gradeable_bundles": 77882,
+  "directory_candidate_pairs": 5126,
+  "directory_candidate_packages": 4504,
+  "directory_unique_package_pr_keys": 5125,
+  "exact_candidate_pairs": 5049,
+  "exact_candidate_packages": 4486
+}

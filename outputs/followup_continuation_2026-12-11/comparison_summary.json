@@ -1,0 +1,81 @@
+{
+  "cutoff_utc": "2026-12-11T19:50:00+00:00",
+  "packages_in_followup_cohort": 50,
+  "validated_anchors": 28,
+  "elapsed_anchored_windows": 21,
+  "elapsed_windows_still_open": 10,
+  "anchored_windows_not_yet_elapsed": 7,
+  "completed_branch_windows": 11,
+  "newly_completed_windows": 8,
+  "landings_in_newly_completed_windows": 502,
+  "completed_windows_with_at_least_one_fix": 5,
+  "fixes_in_completed_windows": 6,
+  "verified_fixes_across_followup_cohort_lower_bound": 12,
+  "paired_exact_landing_text": 9,
+  "score_5": {
+    "packages": 5,
+    "at_least_one_fix": 2,
+    "fixes": 2
+  },
+  "score_below_5": {
+    "packages": 4,
+    "at_least_one_fix": 3,
+    "fixes": 4
+  },
+  "excluded_from_paired_comparison": [
+    {
+      "spec_id": "openspec-07720e4535f77ac536c0",
+      "repo_name": "Bochner/lazyssh",
+      "version_checks": [
+        {
+          "scored_path": "openspec/changes/archive/2025-10-12-remove-modes-add-wizard/proposal.md",
+          "landing_path": "openspec/changes/archive/2025-10-12-remove-modes-add-wizard/proposal.md",
+          "status": "different"
+        },
+        {
+          "scored_path": "openspec/changes/archive/2025-10-12-remove-modes-add-wizard/design.md",
+          "landing_path": "openspec/changes/archive/2025-10-12-remove-modes-add-wizard/design.md",
+          "status": "different"
+        },
+        {
+          "scored_path": "openspec/changes/archive/2025-10-12-remove-modes-add-wizard/tasks.md",
+          "landing_path": "openspec/changes/archive/2025-10-12-remove-modes-add-wizard/tasks.md",
+          "status": "same"
+        }
+      ]
+    },
+    {
+      "spec_id": "openspec-a0b780f001870c8daca0",
+      "repo_name": "WENZIZZHENG/story-spec",
+      "version_checks": [
+        {
+          "scored_path": "openspec/changes/add-chapter-draft-restore-diff/proposal.md",
+          "landing_path": "openspec/changes/add-chapter-draft-restore-diff/proposal.md",
+          "status": "same"
+        },
+        {
+          "scored_path": "openspec/changes/add-chapter-draft-restore-diff/design.md",
+          "landing_path": "openspec/changes/add-chapter-draft-restore-diff/design.md",
+          "status": "same"
+        },
+        {
+          "scored_path": "openspec/changes/add-chapter-draft-restore-diff/tasks.md",
+          "landing_path": "openspec/changes/add-chapter-draft-restore-diff/tasks.md",
+          "status": "different"
+        }
+      ]
+    }
+  ],
+  "prepared_batch_03": {
+    "candidates": 57,
+    "model_proposals": {
+      "unrelated": 54,
+      "ambiguous": 3
+    },
+    "independent_decisions": {
+      "unrelated": 56,
+      "ambiguous": 1
+    }
+  },
+  "interpretation": "Short histories and previously supported repair leads guided the audit order. The resulting small, ceiling-heavy set is suitable for descriptive counts only. Unreviewed outcomes remain missing. Source equality at landing does not establish when specifications were first available."
+}

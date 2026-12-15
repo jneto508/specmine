@@ -1,0 +1,70 @@
+[
+  {
+    "spec_id": "openspec-3ef8f460b7f59d8fb2f9",
+    "tool": "openspec",
+    "repo_name": "typemd/typemd",
+    "implementation_sha": "75f42b70193e43ccc3db6f37e671b8c57deb28e4",
+    "candidate_sha": "2b6abb354a4ce634c39764d5a9421325594bb642",
+    "classification": "confirmed",
+    "verified_fix_identity": "pr:337",
+    "candidate_pr_number": 337,
+    "candidate_github_pr_id": 3460800512,
+    "landed_at": "2026-03-28T15:01:23Z",
+    "method": "First-parent history, implementation-parent and landed file snapshots, issue reproduction, corrective patch and upstream tests, GitHub PR merge SHA",
+    "justification": "PR #254 introduced template rows encoded as negative values starting at -300. The pre-existing startDelete guard ignored negative values, so pressing d on the newly introduced rows did nothing. Issue #317 reproduces it and links the original template management issue. PR #337 adds a template-specific confirmation branch and tests the delete and cancel key paths.",
+    "evidence_urls": [
+      "https://github.com/typemd/typemd/pull/254/files",
+      "https://github.com/typemd/typemd/issues/317",
+      "https://github.com/typemd/typemd/pull/337/files",
+      "https://api.github.com/repos/typemd/typemd/pulls/337"
+    ]
+  },
+  {
+    "spec_id": "openspec-449270603dd908b3bfb6",
+    "tool": "openspec",
+    "repo_name": "codeurjc/codeurjc-slidev",
+    "implementation_sha": "82226939866d553c37c1312e3df6d365590f3f4e",
+    "candidate_sha": "b487246d889b97225cdcbb158f76f03343cbd9d9",
+    "classification": "confirmed",
+    "verified_fix_identity": "commit:b487246d889b97225cdcbb158f76f03343cbd9d9",
+    "landed_at": "2026-07-10T07:33:45Z",
+    "method": "First-parent history, matching implementation and corrective config diffs, observed behavior documented in the fix message, GitHub commit-to-PR lookup",
+    "justification": "The paste-image implementation added a global Vite alias covering every /images/ import in both Vite configs. The corrective commit documents that the alias also caught Vue layout image sources, routed them under /public/images/ and produced Vite warnings. It removes the same global alias in both configs and limits the replacement resolver to Slidev-generated markdown or frontmatter importers. The landed commit has one parent and GitHub returned an empty associated-PR list.",
+    "evidence_urls": [
+      "https://github.com/codeurjc/codeurjc-slidev/commit/82226939866d553c37c1312e3df6d365590f3f4e",
+      "https://github.com/codeurjc/codeurjc-slidev/commit/b487246d889b97225cdcbb158f76f03343cbd9d9",
+      "https://api.github.com/repos/codeurjc/codeurjc-slidev/commits/b487246d889b97225cdcbb158f76f03343cbd9d9/pulls"
+    ]
+  },
+  {
+    "spec_id": "openspec-07720e4535f77ac536c0",
+    "tool": "openspec",
+    "repo_name": "Bochner/lazyssh",
+    "implementation_sha": "8f0b630d0330c3e1da2eecef93d4dab6369df3fc",
+    "candidate_sha": "128e6ce7979dbd20ea3175f19b9765a353897db7",
+    "classification": "unrelated",
+    "candidate_pr_number": 95,
+    "landed_at": "2026-01-24T21:05:21Z",
+    "method": "First-parent history and file snapshots at implementation parent, implementation landing, fix parent and fix landing",
+    "justification": "PR #95 repairs a real list-command defect by calling show_status when connections exist. cmd_list already returned without rendering that status in the parent of PR #82, and PR #82 preserved that function's behavior. The wizard implementation did not introduce the defect.",
+    "evidence_urls": [
+      "https://github.com/Bochner/lazyssh/pull/82/files",
+      "https://github.com/Bochner/lazyssh/pull/95/files"
+    ]
+  },
+  {
+    "spec_id": "openspec-391d82c0b726ca8f07f1",
+    "tool": "openspec",
+    "repo_name": "mist-trade/mist",
+    "implementation_sha": "cda76f6154a44486316796977f4f1514a7cda436",
+    "candidate_sha": "0a8682b9aed56d1ef86271fae717ef1597115bb6",
+    "classification": "ambiguous",
+    "landed_at": "2026-06-28T09:33:14Z",
+    "method": "First-parent integration and four ordered snapshots of the TDX source service, corrective patch and upstream tests",
+    "justification": "The fix forces native 1h requests and adds regression tests. Both the implementation parent and its landed merge used the same generic period mapping. The implementation changed the TDX request shape. The available evidence does not pin down whether that change made the inherited mapping defective or whether the mapping was already unsuitable.",
+    "evidence_urls": [
+      "https://github.com/mist-trade/mist/commit/cda76f6154a44486316796977f4f1514a7cda436",
+      "https://github.com/mist-trade/mist/commit/0a8682b9aed56d1ef86271fae717ef1597115bb6"
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "reviewed_records": 21,
+  "gold_comparison": {
+    "unrelated → unrelated": 5,
+    "confirmed → confirmed": 1,
+    "confirmed → ambiguous": 3,
+    "confirmed → unrelated": 1,
+    "ambiguous → ambiguous": 1,
+    "unrelated → ambiguous": 1,
+    "ambiguous → unrelated": 1
+  },
+  "scored_proposals": {
+    "confirmed": 1,
+    "unrelated": 5,
+    "ambiguous": 2
+  }
+}

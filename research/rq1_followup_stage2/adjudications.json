@@ -1,0 +1,44 @@
+{
+  "Azure/go-workflow": {
+    "74": ["unrelated", "The implementation timeline references a commit that lands in #74. The workflow.go patch adds step and attempt interceptor chains and preserves the focal completion-time ordering."],
+    "75": ["unrelated", "The error-ordering changes in error.go are comments. The corrective change concerns interceptor inheritance, from #74."],
+    "76": ["unrelated", "The PR adds a separate step-mutator spec, implementation, and tests. The overlap is in shared workflow and state files."],
+    "77": ["unrelated", "The PR adds workflow options. The focal ordering tests only migrate their setup to the new options API."]
+  },
+  "BANANASJIM/flydigi-vader5": {
+    "7": ["unrelated", "The uinput.cpp hunk registers F11 and F12 on the keyboard input device. The implementation under study adds virtual-gamepad force feedback."],
+    "13": ["unrelated", "Issue #9 was closed by #13. Its description and daemon patch identify a stop-signal/poll race. The stop flag, signal handler and check-before-poll pattern are present before #6. #6 adds an additional polled descriptor for force feedback.", "https://github.com/BANANASJIM/flydigi-vader5/issues/9"]
+  },
+  "BlackBeltTechnology/pi-agent-dashboard": {
+    "12": ["confirmed", "Implementation #10 first adds the cross-platform Node restart helper and passes the entry script as a raw Windows path. The #12 proposal explicitly identifies the parity change and the uncommon-drive Windows loader error. #12 wraps the entry path for the affected loader mode, updates the launch sites and adds regression coverage. The same develop branch contains both integrations.", "https://github.com/BlackBeltTechnology/pi-agent-dashboard/blob/cbb48278ed618eb6f810c3e1356ba081f81c85ff/openspec/changes/archive/2026-04-24-fix-windows-entry-script-url/proposal.md"],
+    "36": ["possible", "The patch adds mode-specific readiness deadlines in the restart helper. The pre-implementation shell already used a nominal 10-second health polling budget. Attribution requires clarifying the effective pre-implementation behavior and affected runtime."],
+    "4896abffe71a": ["unrelated", "The POSIX jiti failure comes from the URL wrapping added by #12. The patch keeps the Windows correction and restores raw POSIX entry paths."],
+    "4cf9cd4fd226": ["possible", "The new restart package documents a bridge auto-start race. The patch adds explicit coordination. Attribution to #10 needs the pre-implementation bridge and restart timing, since multiple restart surfaces share this behavior."],
+    "6b069c49d999": ["unrelated", "The referenced integration changes Electron packaging, release workflow and offline extension-bundling files. It has no focal task-path overlap."],
+    "44237ec35cf0": ["unrelated", "The referenced integration changes the package for eliminating Bash on Windows runners, including build scripts and installer tests. It has no focal task-path overlap."],
+    "7d547af461a2": ["unrelated", "The referenced integration adds a separate cold-boot OpenSpec protocol package with matching polling, directory and snapshot tests. It has no focal task-path overlap."],
+    "42eb78395c11": ["unrelated", "The referenced integration is a change-directory archive move and spec update. Its first-parent delta contains only OpenSpec paths."],
+    "0446bf8267d9": ["unrelated", "The focal restart hunk consolidates the existing argument construction into a shared helper and preserves its URL-wrap policy."],
+    "e6580b1e817e": ["unrelated", "The port-forwarding patch fixes a real restart problem. Both the pre-#10 shell path and the new helper omit the bound port from the child argv, so the patch does not establish a #10-introduced defect."],
+    "362": ["possible", "The patch removes the focal restart helper in a broader redesign. Deletion alone leaves the corrective intent and attribution unresolved."],
+    "539": ["unrelated", "The referenced PR adds dashboard session retry messages and concurrent prompt behavior. The overlap is a shared session action handler used by the retry change."]
+  },
+  "Fission-AI/OpenSpec": {
+    "853": ["unrelated", "The timeline cross-reference and shared cleanup path lead to a change adding the Junie adapter, registry entry, and tests."],
+    "864": ["unrelated", "The timeline cross-reference and shared cleanup path lead to a change adding the Lingma adapter and registry entry."],
+    "fb196995dad0": ["unrelated", "The adapter patch escapes YAML descriptions. Raw interpolation was already present before #760. The plural path is unchanged by this repair."],
+    "9a937cb9b36f": ["unrelated", "The adapter patch removes command-body transformation, which already existed before #760. It leaves the plural commands path intact."],
+    "15e50d688970": ["unrelated", "The adapter patch injects OpenCode argument placeholders. The missing placeholder predates #760 and the follow-up retains the plural path."]
+  },
+  "dynatrace-oss/dtwiz": {
+    "fa7015573dde": ["possible", "The commit adds a Node.js ESM opt-in and a test to the Lambda installer. Whether ESM tracing was part of the original supported deployment scope remains unresolved. A prior GitHub commit lookup returned no associated PR."],
+    "31": ["unrelated", "The Lambda hunk removes the wait-for-services step added by intervening commit fa7015573dde."],
+    "32": ["unrelated", "The Lambda hunk adds a staticcheck suppression for capitalization."],
+    "37": ["unrelated", "The Lambda hunk switches to shared display colors and retains the instrumentation behavior."],
+    "66": ["possible", "The PR propagates an install-cancelled sentinel in several flows. Standalone Lambda cancel still returns cleanly at the command boundary. A failure specific to the original Lambda path is unverified."],
+    "67": ["possible", "The PR switches the Lambda path alongside other flows to the shared platform-token handling. Evidence is insufficient to distinguish a repair to the original Lambda behavior from a broader credential migration."],
+    "133": ["unrelated", "The Lambda patch adds onboarding guidance and changes error-message capitalization."],
+    "161": ["confirmed", "Implementation #13 first routes the new Lambda calls through classicAPIURL; a production apps hostname is converted to a host missing the live subdomain. The incorrect dispatch persists to the fix parent. #161 replaces it with APIURL for the Lambda connection, cluster, token and layer requests. TestLambdaAPIURL covers the production hostname and trailing slash, and the PR describes the Lambda URL parsing failure. Both integrations land on main.", "https://github.com/dynatrace-oss/dtwiz/blob/afda8373d86c7c1e99c482fd0a4425f2ea079391/pkg/installer/aws_lambda_test.go#L445"],
+    "183": ["unrelated", "The Lambda hunk renames calls to AWS helper functions without changing the Lambda logic."]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "cohort_count": 1000,
+  "cutoff_utc": "2026-12-14T15:46:43.114362Z",
+  "grades_complete": 500,
+  "grade_status_counts": {
+    "reused_strict_grade": 57,
+    "graded": 443,
+    "pending": 500
+  },
+  "followup_status_counts": {
+    "implementation_review_pending": 216,
+    "repository_unavailable": 37,
+    "reused_completed_window": 16,
+    "candidate_review_pending": 168,
+    "implementation_not_found": 20,
+    "pending": 500,
+    "window_in_progress": 37,
+    "no_candidates_in_screen": 6
+  },
+  "followup_outcome_counts": {
+    "outcome_unresolved": 982,
+    "completed_zero_fixes": 9,
+    "verified_fix_found": 9
+  }
+}

@@ -1,0 +1,3 @@
+repo_name,change_dir,pr_number,link_evidence_title,link_evidence_spec_diff,link_evidence_code_alignment,link_evidence_timing,link_confidence,link_decision,clarity,specificity,coverage,testability,consistency,feasibility_constraints,traceability,quality_notes,outcome_window_days,corrective_change,corrective_evidence,outcome_notes,rater_id,adjudicated
+,,,,,,,,,,,,,,,,,,180,,,,,
+

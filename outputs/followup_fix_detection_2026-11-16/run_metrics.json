@@ -1,0 +1,27 @@
+{
+  "scored_specifications": 50,
+  "repositories": 49,
+  "mapping": {
+    "validated": 19,
+    "ambiguous": 16,
+    "unmatched": 15
+  },
+  "artifact_hashes_match": 50,
+  "repositories_with_history_attempt": 49,
+  "inventory_prs": 1410,
+  "inventory_commits": 585,
+  "rest_pr_complete_repos": 2,
+  "public_pr_complete_repos": 18,
+  "repos_with_rest_commit_history": 0,
+  "pr_rows_with_retrieved_paths": 72,
+  "pr_rows_with_verified_complete_files": 0,
+  "verified_full_window_counts": 0,
+  "candidate_classifications": {
+    "confirmed": 1,
+    "unrelated": 7,
+    "ambiguous": 33
+  },
+  "included_prior_fixes": 0,
+  "anchored_windows_elapsed": 7,
+  "anchored_windows_immature": 12
+}

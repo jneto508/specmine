@@ -1,0 +1,373 @@
+[
+  {
+    "spec_id": "openspec-6781bf3ac4676ee25cc4",
+    "tool": "openspec",
+    "repo_name": "Azure/go-workflow",
+    "implementation_pr_number": 73,
+    "implementation_release_pr_row_id": 916,
+    "implementation_url": "https://github.com/Azure/go-workflow/pull/73",
+    "base_branch": "main",
+    "head_sha": "999a0577d4bf943b65da7862250e1513fc4f2bb6",
+    "cutoff": "2026-11-16T00:00:00Z",
+    "collected_at": "2026-11-16T01:04:28.356521+00:00",
+    "metadata_source": "paginated REST PR list and timeline",
+    "github_pr_records_with_sha": 67,
+    "github_merge_search_results": null,
+    "scanned_first_parent_integrations": 7,
+    "tracked_paths": [
+      "error.go",
+      "error_test.go",
+      "execution_model_test.go",
+      "state.go",
+      "workflow.go"
+    ],
+    "implementation_timeline_events": [
+      {
+        "event": "closed",
+        "at": "2026-05-06T01:20:48Z",
+        "commit_sha": null,
+        "commit_url": null,
+        "source_url": null,
+        "source_number": null,
+        "event_url": "https://api.github.com/repos/Azure/go-workflow/issues/events/25199789621"
+      },
+      {
+        "event": "referenced",
+        "at": "2026-05-07T02:32:21Z",
+        "commit_sha": "561ebf23f43981f3ed2ffe87052188e0c63e5c82",
+        "commit_url": "https://api.github.com/repos/Azure/go-workflow/commits/561ebf23f43981f3ed2ffe87052188e0c63e5c82",
+        "source_url": null,
+        "source_number": null,
+        "event_url": "https://api.github.com/repos/Azure/go-workflow/issues/events/25243934392"
+      }
+    ],
+    "linked_issue_events": {},
+    "reference_commit_pr_associations": {
+      "561ebf23f43981f3ed2ffe87052188e0c63e5c82": [
+        {
+          "number": 74,
+          "id": 3634731532,
+          "node_id": "PR_kwDOKoLg487YpZoM",
+          "merged_at": "2026-05-07T03:33:26Z",
+          "merge_commit_sha": "cdb16be912bdc0588f6de2bdaace9943112e4936",
+          "html_url": "https://github.com/Azure/go-workflow/pull/74",
+          "base": "main"
+        }
+      ]
+    },
+    "candidate_records": 4
+  },
+  {
+    "spec_id": "openspec-399c18094cf5b049f276",
+    "tool": "openspec",
+    "repo_name": "BANANASJIM/flydigi-vader5",
+    "implementation_pr_number": 6,
+    "implementation_release_pr_row_id": 282,
+    "implementation_url": "https://github.com/BANANASJIM/flydigi-vader5/pull/6",
+    "base_branch": "main",
+    "head_sha": "5d8671db056f786d0c708f5df30482167ef6e6ff",
+    "cutoff": "2026-11-16T00:00:00Z",
+    "collected_at": "2026-11-16T01:04:28.311908+00:00",
+    "metadata_source": "paginated REST PR list and timeline",
+    "github_pr_records_with_sha": 17,
+    "github_merge_search_results": null,
+    "scanned_first_parent_integrations": 15,
+    "tracked_paths": [
+      "include/vader5/gamepad.hpp",
+      "include/vader5/uinput.hpp",
+      "src/daemon/main.cpp",
+      "src/gamepad.cpp",
+      "src/uinput.cpp"
+    ],
+    "implementation_timeline_events": [
+      {
+        "event": "closed",
+        "at": "2026-01-06T19:21:38Z",
+        "commit_sha": null,
+        "commit_url": null,
+        "source_url": null,
+        "source_number": null,
+        "event_url": "https://api.github.com/repos/BANANASJIM/flydigi-vader5/issues/events/21883350148"
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-02-22T20:32:36Z",
+        "commit_sha": null,
+        "commit_url": null,
+        "source_url": "https://github.com/BANANASJIM/flydigi-vader5/pull/13",
+        "source_number": 13,
+        "event_url": null
+      }
+    ],
+    "linked_issue_events": {},
+    "reference_commit_pr_associations": {},
+    "candidate_records": 13
+  },
+  {
+    "spec_id": "openspec-88ff93145e83090e4a94",
+    "tool": "openspec",
+    "repo_name": "BlackBeltTechnology/pi-agent-dashboard",
+    "implementation_pr_number": 10,
+    "implementation_release_pr_row_id": 1391,
+    "implementation_url": "https://github.com/BlackBeltTechnology/pi-agent-dashboard/pull/10",
+    "base_branch": "develop",
+    "head_sha": "e78b4c2c0474a8ab04941e76942e5a5b9d92c2d6",
+    "cutoff": "2026-11-16T00:00:00Z",
+    "collected_at": "2026-11-16T01:12:41.389010+00:00",
+    "metadata_source": "GitHub merge search, SHA and ID from GitHub PR pages for shortlisted pulls, stage-one reference-event capture",
+    "github_pr_records_with_sha": 118,
+    "github_merge_search_results": 789,
+    "scanned_first_parent_integrations": 2402,
+    "tracked_paths": [
+      "packages/electron/src/lib/server-lifecycle.ts",
+      "packages/extension/src/__tests__/server-auto-start.test.ts",
+      "packages/extension/src/server-auto-start.ts",
+      "packages/extension/src/server-launcher.ts",
+      "packages/server/src/__tests__/find-port-holders.test.ts",
+      "packages/server/src/__tests__/is-pi-process.test.ts",
+      "packages/server/src/browser-handlers/session-action-handler.ts",
+      "packages/server/src/cli.ts",
+      "packages/server/src/editor-detection.ts",
+      "packages/server/src/restart-helper.ts",
+      "packages/server/src/routes/system-routes.ts",
+      "packages/server/src/session-diff.ts",
+      "packages/shared/src/__tests__/resolve-jiti.test.ts",
+      "packages/shared/src/resolve-jiti.ts"
+    ],
+    "implementation_timeline_events": [
+      {
+        "event": "referenced",
+        "at": "2026-04-30T16:00:53Z",
+        "commit_sha": "6b069c49d9997e0550a3a2159ebcc4cf94a13954",
+        "source_url": null
+      },
+      {
+        "event": "referenced",
+        "at": "2026-05-01T15:34:00Z",
+        "commit_sha": "44237ec35cf0b1226f332a095f2447b8a7500a57",
+        "source_url": null
+      },
+      {
+        "event": "referenced",
+        "at": "2026-05-05T08:15:45Z",
+        "commit_sha": "7d547af461a2961c9a320373afeb42cabb3d5e2c",
+        "source_url": null
+      },
+      {
+        "event": "referenced",
+        "at": "2026-05-10T15:32:31Z",
+        "commit_sha": "42eb78395c11088a2b45d781e86333f18edb35df",
+        "source_url": null
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-05-26T16:05:35Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/BlackBeltTechnology/pi-agent-dashboard/issues/35"
+      },
+      {
+        "event": "referenced",
+        "at": "2026-08-19T00:32:32Z",
+        "commit_sha": "9176067c4ff2b09e72b4f17552aa907814b49b14",
+        "source_url": null
+      },
+      {
+        "event": "referenced",
+        "at": "2026-08-19T00:59:26Z",
+        "commit_sha": "cccbfbda78b217ab516e58e780b3606c8b9ad641",
+        "source_url": null
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-08-24T11:34:24Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/BlackBeltTechnology/pi-agent-dashboard/pull/539"
+      }
+    ],
+    "linked_issue_events": {
+      "35": []
+    },
+    "reference_commit_pr_associations": {},
+    "candidate_records": 168
+  },
+  {
+    "spec_id": "openspec-59186af0eea209a105c3",
+    "tool": "openspec",
+    "repo_name": "dynatrace-oss/dtwiz",
+    "implementation_pr_number": 13,
+    "implementation_release_pr_row_id": 2796,
+    "implementation_url": "https://github.com/dynatrace-oss/dtwiz/pull/13",
+    "base_branch": "main",
+    "head_sha": "4cc03c701ae585835e8a35df531f65d859aef989",
+    "cutoff": "2026-11-16T00:00:00Z",
+    "collected_at": "2026-11-16T01:04:32.237012+00:00",
+    "metadata_source": "paginated REST PR list and timeline",
+    "github_pr_records_with_sha": 293,
+    "github_merge_search_results": null,
+    "scanned_first_parent_integrations": 265,
+    "tracked_paths": [
+      "cmd/install.go",
+      "cmd/uninstall.go",
+      "pkg/installer/aws.go",
+      "pkg/installer/aws_lambda.go",
+      "pkg/installer/aws_lambda_test.go"
+    ],
+    "implementation_timeline_events": [
+      {
+        "event": "closed",
+        "at": "2026-04-07T14:41:16Z",
+        "commit_sha": null,
+        "commit_url": null,
+        "source_url": null,
+        "source_number": null,
+        "event_url": "https://api.github.com/repos/dynatrace-oss/dtwiz/issues/events/24261301083"
+      }
+    ],
+    "linked_issue_events": {},
+    "reference_commit_pr_associations": {},
+    "candidate_records": 44
+  },
+  {
+    "spec_id": "openspec-b714bbafc62e4f6d54c9",
+    "tool": "openspec",
+    "repo_name": "Fission-AI/OpenSpec",
+    "implementation_pr_number": 760,
+    "implementation_release_pr_row_id": 2086,
+    "implementation_url": "https://github.com/Fission-AI/OpenSpec/pull/760",
+    "base_branch": "main",
+    "head_sha": "ea635dd255f8686dcf48626bbcbe0e3fd59b6067",
+    "cutoff": "2026-11-16T00:00:00Z",
+    "collected_at": "2026-11-16T01:12:41.460337+00:00",
+    "metadata_source": "GitHub merge search, SHA and ID from GitHub PR pages for shortlisted pulls, stage-one reference-event capture",
+    "github_pr_records_with_sha": 19,
+    "github_merge_search_results": 271,
+    "scanned_first_parent_integrations": 258,
+    "tracked_paths": [
+      "src/core/command-generation/adapters/opencode.ts",
+      "src/core/init.ts",
+      "src/core/legacy-cleanup.ts",
+      "test/core/command-generation/adapters.test.ts",
+      "test/core/init.test.ts",
+      "test/core/legacy-cleanup.test.ts"
+    ],
+    "implementation_timeline_events": [
+      {
+        "event": "cross-referenced",
+        "at": "2026-02-27T08:08:45Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/Fission-AI/OpenSpec/pull/774"
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-03-17T17:13:25Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/Fission-AI/OpenSpec/pull/853"
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-03-21T02:33:54Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/Fission-AI/OpenSpec/pull/864"
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-03-22T12:18:15Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/Fission-AI/OpenSpec/pull/866"
+      },
+      {
+        "event": "referenced",
+        "at": "2026-03-27T17:45:50Z",
+        "commit_sha": "adf2d5782efa87ae675d9b5453195293ff756b73",
+        "source_url": null
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-04-11T15:30:42Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/Fission-AI/OpenSpec/pull/952"
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-04-11T15:33:16Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/Fission-AI/OpenSpec/pull/953"
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-04-23T08:49:43Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/Fission-AI/OpenSpec/pull/675"
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-04-24T01:35:22Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/Fission-AI/OpenSpec/pull/1004"
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-06-12T02:33:28Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/Fission-AI/OpenSpec/pull/1191"
+      },
+      {
+        "event": "referenced",
+        "at": "2026-07-01T12:00:12Z",
+        "commit_sha": "92a41c7b8eaa560cd30447b88caad8497080f182",
+        "source_url": null
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-07-20T17:33:45Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/Fission-AI/OpenSpec/pull/830"
+      },
+      {
+        "event": "cross-referenced",
+        "at": "2026-08-02T16:43:38Z",
+        "commit_sha": null,
+        "source_url": "https://github.com/Fission-AI/OpenSpec/pull/1492"
+      }
+    ],
+    "linked_issue_events": {},
+    "reference_commit_pr_associations": {},
+    "candidate_records": 49
+  },
+  {
+    "spec_id": "openspec-beb87a95060c8ed696f4",
+    "tool": "openspec",
+    "repo_name": "Litash/moomoo-api-mcp",
+    "implementation_pr_number": 6,
+    "implementation_release_pr_row_id": 38,
+    "implementation_url": "https://github.com/Litash/moomoo-api-mcp/pull/6",
+    "base_branch": "main",
+    "head_sha": "18a91eb954bd4095bf9971fb80c9ddf81e7f7793",
+    "cutoff": "2026-11-16T00:00:00Z",
+    "collected_at": "2026-11-16T01:04:33.486702+00:00",
+    "metadata_source": "paginated REST PR list and timeline",
+    "github_pr_records_with_sha": 7,
+    "github_merge_search_results": null,
+    "scanned_first_parent_integrations": 5,
+    "tracked_paths": [
+      "src/moomoo_mcp/services/trade_service.py",
+      "src/moomoo_mcp/tools/account.py",
+      "src/moomoo_mcp/tools/trading.py",
+      "tests/test_tools/test_account.py"
+    ],
+    "implementation_timeline_events": [
+      {
+        "event": "closed",
+        "at": "2026-01-20T17:40:36Z",
+        "commit_sha": null,
+        "commit_url": null,
+        "source_url": null,
+        "source_number": null,
+        "event_url": "https://api.github.com/repos/Litash/moomoo-api-mcp/issues/events/22167985847"
+      }
+    ],
+    "linked_issue_events": {},
+    "reference_commit_pr_associations": {},
+    "candidate_records": 0
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "observation_cutoff": "2026-11-16T16:56:16.370512Z",
+  "seconds": 3.95,
+  "spec_status": {
+    "target_branch_screened": 28,
+    "repository_unavailable": 4,
+    "implementation_review_pending": 18
+  },
+  "candidate_priorities": {
+    "1_attribution_reference_or_prior_evidence": 66,
+    "2_scope_and_corrective_signal": 215,
+    "3_focal_scope": 509,
+    "4_disjoint_corrective_signal": 1065
+  },
+  "candidate_status": {
+    "unrelated": 50,
+    "confirmed": 9,
+    "ambiguous": 5,
+    "needs_review": 1791
+  },
+  "implementation_cochanges": {
+    "artifact_and_code_cochange": 10,
+    "artifact_only": 13
+  }
+}

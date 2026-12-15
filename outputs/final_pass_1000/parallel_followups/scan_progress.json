@@ -1,0 +1,14 @@
+{
+  "target": 500,
+  "accepted_grades_seen": 500,
+  "history_screens_attempted": 500,
+  "followup_status_counts": {
+    "reused_completed_window": 16,
+    "implementation_not_found": 20,
+    "repository_unavailable": 37,
+    "implementation_review_pending": 216,
+    "candidate_review_pending": 168,
+    "window_in_progress": 37,
+    "no_candidates_in_screen": 6
+  }
+}

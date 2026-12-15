@@ -1,0 +1,259 @@
+[BANANASJIM/flydigi-vader5]
+1 | unrelated | Adds gamepad button-to-button remapping through injected button state and tap handling, a separate remap feature.
+2 | unrelated | Adds per-device udev and systemd activation and changes device selection. The shared daemon entry point is used for service lifecycle changes.
+3 | unrelated | Implements exclusive grabbing of the kernel input device to prevent duplicate button events reported in issue #11. The virtual force-feedback forwarding path is separate.
+4 | unrelated | Batches outbound uinput input-event writes on sync for syscall overhead. The corrective region is input emission, while #6 added inbound force-feedback polling and hardware dispatch.
+5 | unrelated | Makes the exclusive grab added for the later duplicate-input issue best effort in Gamepad::open.
+6 | unrelated | Corrects the virtual device VID/PID for emulate_elite=false. The pre-#6 uinput constructor already used the hardcoded Elite identifiers.
+7 | unrelated | Implements GCC 12 build compatibility by replacing unsupported formatting calls and addressing compiler diagnostics.
+8 | unrelated | Introduces optional stick and D-pad suppression in remapped layers, with changes in remapping handlers.
+9 | unrelated | Changes default config-file discovery to the XDG-style config path and adjusts service documentation. Shared gamepad edits do not repair force feedback.
+10 | unrelated | Repairs the gamepad tap visibility bug in button-to-button remapping introduced by #8. The patch changes emit_tap and injected button state.
+11 | confirmed | #6 activates the previously unused hardware rumble sender by calling it from the newly landed poll_ff path. The sender was reachable during SDL force feedback with a missing protocol checksum. The follow-up explicitly reports disconnect and stuck vibration, adds the checksum in that same sender and throttles hardware writes. The SHA is on main. The PR endpoint for #29 returns 404 and no confirmed PR association was found, so the integration SHA is the fix identifier.
+
+[dynatrace-oss/dtwiz]
+1 | ambiguous | Adds Node.js ESM opt-in and a config test to the Lambda installer. The available evidence leaves the original supported ESM deployment scope unresolved.
+2 | ambiguous | Moves the original Lambda and CloudFormation concurrency into a new watch/status flow and silences CFN output to avoid interleaving. The description documents a different DQL fix, and no regression evidence isolates an implementation-introduced Lambda output defect from the new CLI design.
+3 | unrelated | Adds the demo installer and generic yes/project flags. The shared CLI registration edits implement the demo and other installer options.
+4 | unrelated | Injects a configured HTTP client into the OneAgent install command and OneAgent code.
+5 | unrelated | Adds a separate Node.js OpenTelemetry instrumentation command and registration.
+6 | unrelated | Extracts the cloud extensions package and adds installation of the AWS extension. The affected provisioning and feature-set code is separate from Lambda layer installation.
+7 | unrelated | Adds Node and Java OTel integration tests and project-path support for those commands.
+8 | unrelated | Scaffolds the feature-flagged OneAgent v2 installer and its options.
+9 | unrelated | Adds shared cancellation signaling for the later ingest-watch workflow. Standalone Lambda cancellation still exits cleanly through the command boundary.
+10 | unrelated | Changes credential policy across all installers to prefer the platform token. The Lambda signature follows the new policy.
+11 | unrelated | Elaborates the OneAgent installer under its feature flag, with edits in OneAgent command setup.
+12 | unrelated | Adds OTel update and removal flows. The shared AWS scope concerns helper or command plumbing for those workflows.
+13 | unrelated | Adds execution for the OneAgent installer and applies shared command plumbing. The AWS-region edits do not correct Lambda instrumentation behavior.
+14 | unrelated | Repairs AWS platform extension monitoring configuration and ingest following the extensions refactor. The fix concerns the CloudFormation and monitoring-config path, outside the Lambda layer setup.
+15 | unrelated | Extends Kubernetes distribution detection and passes cluster information into the Kubernetes installer.
+16 | unrelated | Adds OneAgent endpoint connectivity probing and OneAgent install error handling.
+17 | unrelated | Gates experimental Docker and demo commands in CLI registration.
+18 | unrelated | Adds a feature-flagged OneAgent uninstall command.
+19 | unrelated | Adds Windows support to the OneAgent installer, including OneAgent execution and lifecycle changes.
+20 | unrelated | Prints Kubernetes context and distribution in the Kubernetes uninstall command.
+21 | unrelated | Adds a Kubernetes uninstall resilience path and shared command-usage error behavior. Its demonstrated failure is outside Lambda install/uninstall.
+22 | unrelated | Adds Azure Monitor installation, update and removal commands and integrations.
+23 | unrelated | Refactors Kubernetes uninstall and adds its dry-run mode.
+24 | unrelated | Removes obsolete OneAgent CLI registration and code.
+25 | unrelated | Refactors Kubernetes distro discovery and updates its install/uninstall commands.
+26 | unrelated | Moves OpenTelemetry installer modules and updates shared command imports.
+27 | unrelated | Adds the GCP monitoring integration and CLI registration.
+28 | unrelated | Archives the GCP specification and factors shared prompt and ingest-watch helpers. The changeset is GCP cleanup and common infrastructure.
+29 | unrelated | Makes the demo installer generally available and bundles its example apps.
+30 | unrelated | Removes the experimental OpenTelemetry Host Monitoring extension on OTel uninstall.
+31 | unrelated | Adds silent Windows OneAgent installation and adjusts OneAgent CLI registration.
+32 | unrelated | Changes OTel project discovery and wizard display.
+33 | unrelated | Adds opt-in self-monitoring events to command entry points.
+34 | unrelated | Adds self-monitoring to the watch workflow and updates its access through existing commands.
+35 | unrelated | Records new telemetry steps during the setup workflow.
+36 | unrelated | Adds telemetry error taxonomy and flushing across commands.
+37 | unrelated | Adds per-method self-monitoring around install calls, including Lambda invocation and outcome telemetry. The Lambda installer call itself retains its implementation.
+38 | unrelated | Emits multiple WatchIngest snapshots as data arrives and adjusts the callers of that shared feature.
+
+[Fission-AI/OpenSpec]
+1 | unrelated | Tests signal-based GitHub Copilot detection; the repair addresses bare .github directories.
+2 | unrelated | Repairs Pi command references and argument passing. Shared tests and transformer branches include OpenCode as an existing comparison.
+3 | unrelated | Registers and tests the IBM Bob adapter.
+4 | unrelated | Adds v1.3.0 changeset release notes. Its cross-reference documents prior work and makes no corrective code change.
+5 | unrelated | Generates release version/changelog updates from Changesets. Its reference is release bookkeeping.
+6 | unrelated | Registers Kimi as a skills-only integration and adds focused Kimi init coverage.
+7 | unrelated | Adds sync to the core workflow defaults and updates profile fixture expectations.
+8 | unrelated | Replaces workspaces and initiatives with stores and wires store selection into init.
+9 | unrelated | Adds an update workflow and skill for regenerating planning artifacts.
+10 | unrelated | Adds CLI auto-approval instructions to generated skills and commands across adapters.
+11 | unrelated | Adds Trae's command adapter and surface capability tests.
+12 | unrelated | Adds Oh My Pi's command and skill paths and extends shared transform logic to the new tool.
+13 | unrelated | Migrates Kimi discovery and generated artifacts from .kimi to .kimi-code.
+14 | unrelated | Adds Hermes project-local skill installation.
+15 | unrelated | Adds ZCode's tool registry, adapter and project root.
+16 | unrelated | Replaces Qwen TOML with Markdown custom commands. The cleanup path addresses obsolete Qwen files.
+17 | unrelated | Registers the CodeArts Agent skills-only integration and adds init coverage.
+18 | unrelated | Makes Codex skills-only and retires its managed prompt files.
+19 | unrelated | Fixes skills-only guidance to refer to installed skills. It changes SKILL.md content for OpenCode and other tools, outside #760's command path and legacy cleanup behavior.
+20 | unrelated | Repairs init/update references for adapterless tools, including a Kimi regression test. The OpenCode command adapter remains a separate surface.
+21 | unrelated | Corrects profile-specific command hints after #1404. The reproduction concerns advertising uninstalled workflows.
+22 | unrelated | Hardens test temp directories and overrides pinned dependencies. Shared test files get fixture changes.
+23 | unrelated | Addresses archive semantics and broad audit findings. The init changes concern command invocation wording and Qwen/Bob transforms, outside the OpenCode directory migration.
+24 | unrelated | Adds reduced-motion behavior for the init welcome animation.
+25 | unrelated | Migrates Windsurf support to Devin Desktop and adds Windsurf-specific upgrade cleanup.
+26 | unrelated | Fixes archive scenario drift around fenced code and release-audit concerns. The shared adapter changes are in tests and YAML fixture checks.
+27 | unrelated | Adds a shared agents skills target in init.
+28 | unrelated | Fixes cleanup collisions for CoStrict and Junie. Its before/after invariant reports CoStrict and Junie as the failures, with OpenCode singular-path cleanup kept intact.
+29 | unrelated | Constrains project write and archive destinations; init overlap is path-containment plumbing rather than OpenCode adapter path selection.
+30 | unrelated | Corrects generated workflow instructions for store selection and update guidance.
+31 | unrelated | Revises the propose handoff so implementation requires an explicit request.
+32 | unrelated | Adds GitHub Copilot coding-agent files during init.
+33 | unrelated | Adds MiniMax Code skills support and init discovery.
+34 | unrelated | Corrects Codex skill placement to .agents/skills.
+35 | unrelated | Adds first-class Atlassian Rovo Dev installation and discovery.
+36 | unrelated | Makes the Copilot cloud agent artifacts added in #1274 opt-in.
+37 | unrelated | Adds Command Code as an initial skills-only integration.
+38 | unrelated | Implements the Command Code command surface from #1614. The body cites OpenCode only as a naming example.
+39 | unrelated | Prevents hijacking the agents target during legacy Codex migration.
+40 | unrelated | Restricts the init restart-IDE hint to tools embedded in an IDE.
+41 | unrelated | Corrects the profile picker label and terminology for the update workflow.
+42 | unrelated | Registers Zed Agent as a supported init target.
+43 | unrelated | Makes sync a dependency of archive workflow profiles.
+44 | unrelated | Adds opt-in localization to init and generated guidance.
+
+[BlackBeltTechnology/pi-agent-dashboard]
+1 | unrelated | Adds kill-and-respawn for headless reload; the shared session handler changes route /reload.
+2 | unrelated | Integrates the bootstrap resolution harness and its settings/CLI support.
+3 | unrelated | Pins the Pi 0.70 compatibility release and adds version-skew diagnostics to degraded bootstrap.
+4 | unrelated | Extends the CLI start deadline for slow jiti startup. The five-second CLI probe is already present before #10; this is the start path rather than the introduced restart health poll.
+5 | unrelated | Adds dashboard shell slots and extension UI plugin routes.
+6 | unrelated | Adds spawn-with-attach and folder task checking in session spawn.
+7 | unrelated | Repairs card order changes on ended-to-live session transitions.
+8 | unrelated | Addresses AppImage Electron executable self-detection in launchViaCli, an installer/packaging path.
+9 | unrelated | Repairs OpenSpec button availability after bootstrap installation.
+10 | unrelated | Separates session resume and prompt intent by the triggering UI path.
+11 | ambiguous | Repairs the bridge auto-start race and changes the #10 restart helper. The pre-#10 restart and bridge could already race for the port. The report does not isolate introduction of the race to #10.
+12 | unrelated | Repairs managed installer bypass, Windows command shim selection and loader-version compatibility. Its runtime symptoms come from Electron installer selection and the later entry-wrapping policy.
+13 | unrelated | Adds JJ workspace support through the shared session diff enrichment.
+14 | unrelated | Repairs JJ diff base selection problems found after JJ workspace support landed.
+15 | unrelated | Corrects compiler/type issues spanning reattach placement and test mocks; the CLI hunk adds a reattach setting.
+16 | unrelated | Adds Pi session spawn failure classification and support routes.
+17 | unrelated | Simplifies Electron bootstrap state, adjusts later startup deadline behavior, and adds ownership-aware quit helpers.
+18 | unrelated | Adds spawn correlation tokens and fork-session fallback to session spawning.
+19 | unrelated | Fixes jiti lookup in upstream Pi layouts. The incorrect assumption about the register hook's relative location is already present in the pre-#10 resolver; #10 changes URL encoding of the same location.
+20 | unrelated | Migrates the primary Pi runtime package to the Earendil fork and updates package-resolution tests.
+21 | unrelated | Removes references to unlanded model proxy and OpenSpec grouping code from integration work.
+22 | unrelated | Replaces jiti resolution test fixtures for the new Earendil Pi fork.
+23 | unrelated | Adds the model proxy routes and OAuth-model filtering.
+24 | unrelated | Archives and reconciles the Earendil package migration and resolver fixtures.
+25 | unrelated | Changes the runtime bootstrap to remove tsx as a supported loader, a later runtime design change.
+26 | unrelated | Adds crash handlers for uncaught plugin exceptions; the reported example is a Honcho request failure.
+27 | unrelated | Adds a sidecar for dispatching headless extension slash commands.
+28 | unrelated | Adds tunnel watchdog configuration and corresponding API routes.
+29 | unrelated | Fixes the shared Electron server launcher selecting the GUI executable as Node. The affected shared launcher call was integrated after #10, in the launch unification change.
+30 | unrelated | Wires Pi roles and plugin staleness into settings and bridge behavior.
+31 | unrelated | Adds bridge-owned mid-turn prompt queue controls to abort handling.
+32 | unrelated | Adds a fallback for bundled Node versions affected by Node.js issue #58515, in the Node selector added after #10.
+33 | unrelated | Adds plugin activation and dependency graph API routes.
+34 | unrelated | Adds steering as a prompt delivery mode in the session handler.
+35 | unrelated | Cherry-picks Electron bootstrap survivor fixes around watchdog, error reporting, packaging and Doctor deadlock. None restores the original Windows parity launcher or restart contract.
+36 | unrelated | Fixes a direct execFileSync import lint failure and test fixture paths from subsequent platform wrapper integration.
+37 | unrelated | Adds follow-up editing, steering cancellation and shadow queue behavior.
+38 | unrelated | Removes raw process.env override that clobbered PATH in the later launchDashboardServer call; the call first appears in 0446bf8267d9, after #10.
+39 | unrelated | Integrates removal of Electron runtime-install machinery and its associated bundle launch redesign.
+40 | unrelated | Refines process-list filtering and scan cadence; bridge edits support process-list ownership and self-spawn exclusion.
+41 | confirmed | #10 adds the detached Node helper that immediately polls live-child health for ten seconds and records a failure in restart.log. Before #10 the shell invokes the start command before entering its nominal ten-second poll. #36 directly replaces the new helper's literal loop bound and false failure message with dev/prod deadlines, documents spurious restart logs on slow healthy jiti boots, and adds tests for both deadlines and truthful log text.
+42 | unrelated | Reworks bridge-owned follow-up queues and mutation handling.
+43 | unrelated | Addresses kill escalation for later keeper-sidecar session children, through the session termination path.
+44 | unrelated | Unifies file link opening across interfaces and adds API support.
+45 | unrelated | Applies review feedback to the file-link openability PR #85.
+46 | unrelated | Changes global prompt templates and optional mDNS settings for the bridge.
+47 | unrelated | Adds async action feedback and toast delivery to app actions.
+48 | unrelated | Unifies the session card ordering model and routes.
+49 | unrelated | Adds Bash tool capability registration and missing-tool install hints.
+50 | unrelated | Bundles Git and Bash in the Windows distribution and exposes tool state.
+51 | unrelated | Adds session hydration timing telemetry.
+52 | unrelated | Moves session event hydration work onto worker threads.
+53 | unrelated | Adds Docker packaging and Electron remote mode, changing how the remote server is selected.
+54 | unrelated | Removes Honcho and JJ plugins, including JJ-specific diff enrichment.
+55 | unrelated | Adds configurable bind hosts and loopback default behavior.
+56 | unrelated | Changes file-read containment to use the Git common root for worktrees.
+57 | unrelated | Restores Pi version skew reporting and per-session metadata.
+58 | unrelated | Adopts prompt and session interface features from newer Pi releases.
+59 | unrelated | Fixes a two-second, stdio-ignore bridge launch state introduced after #10. The original #10 bridge already opens append-mode server.log and intentionally omits a readiness deadline.
+60 | unrelated | Adds project init skills/profiles and the session spawn hook.
+61 | unrelated | Removes OpenSpec polling event-loop stalls from API polling.
+62 | unrelated | Adds Electron attach-mode ownership decisions and tray/zombie actions. The reported defect is the later attach ownership path.
+63 | unrelated | Archives the session reopening change and updates shutdown/reopen behavior.
+64 | unrelated | Caps serialized subagent events to prevent a reported OOM, with shared launcher support for that memory behavior.
+65 | unrelated | Reconciles tool cards whose terminal event was dropped.
+66 | unrelated | Adds selectable tunnel providers and gateway settings.
+67 | unrelated | Adds event-store trim instrumentation to the health payload.
+68 | unrelated | Repairs subagent live-detail timeline and dialog state.
+69 | unrelated | Adds deterministic per-turn change summaries and a changed-file table. Shared diff normalization supports the new feature.
+70 | unrelated | Expands UI localization and translates session action labels.
+71 | unrelated | Adds detection of tool-created files to session diffs; the original cross-platform file reader is retained.
+72 | unrelated | Replaces external editor integration with the internal editor, removing code-server integration as a feature decision.
+73 | unrelated | Adds opt-in session diff rendering for paths outside the working directory.
+74 | unrelated | Routes the /view command to the internal editor and adds viewer modes.
+75 | unrelated | Folds oversized directories into domain subfolders. Git identifies the restart helper's move from the server root into spawn-process as a 100 percent content match.
+76 | unrelated | Adds zrok v2 provider support and related configuration.
+77 | unrelated | Adds lifecycle management and caps for embedded sessions.
+78 | unrelated | Uses process liveness to gate later cold-start session reopen offers.
+79 | unrelated | Bundles UI, session recovery, Electron launch ownership and config changes. The relevant functions implement those new paths, with no repair to the original loader or restart helper.
+80 | unrelated | Restores ask_user state on bridge reconnect and preserves a nondefault gateway port across restart. Both the pre-#10 shell and the #10 helper omit the gateway port from the child invocation, so the port defect predates the focal implementation.
+81 | unrelated | Splits notify messages from the prompt_request protocol.
+82 | unrelated | Prevents a worktree/faux-HOME server from binding the production address and shadowing the real server. Its premise is the separate start/config isolation path.
+83 | unrelated | Addresses floating promises for a lint gate and updates later temp-HOME guard code.
+84 | unrelated | Adds OAuth redirect-base configuration and unifies public origin resolution.
+85 | unrelated | Reopens crash-orphaned sessions on send or resume.
+86 | unrelated | Cleans up later async ownership and promise semantics, including Electron requestServerLaunch.
+87 | unrelated | Collapses superseded tool execution updates for event retention.
+88 | unrelated | Repairs tmux session termination and the E2E harness; the shared kill helper is used for session processes rather than the dashboard CLI port sweep.
+89 | unrelated | Enforces one live bridge per session ID and changes session registration.
+90 | unrelated | Adds trusted-network reachability warnings for configured bind interfaces.
+91 | ambiguous | Repairs worktree bridge port hijacking and adds bounded startup cleanup. The bridge path predates #10 and later worktree/bootstrap changes also intervene. The report cannot establish where the defect first became reachable.
+92 | unrelated | Reduces subagent intermediate tick payloads and adds resync handling.
+93 | unrelated | Adds user selection of the Pi runtime installation.
+94 | unrelated | Throttles bridge subagent ticks to reduce bandwidth.
+95 | unrelated | Updates plugin dependency activation and its bridge auto-start test fixture.
+96 | unrelated | Integrates zrok reservations and shared configuration. The CLI overlap includes import/export context rather than a correction to Windows port discovery.
+97 | unrelated | Ties spawn correlation TTLs to the later spawn watchdog timeout.
+98 | unrelated | Adds bounded session replay head/tail options and backfill.
+99 | unrelated | Refines the headless reload API and its respawn default.
+100 | unrelated | Adds HOME-derived gateway transport, authentication and session transfer.
+101 | unrelated | Restores image attachments when draining bridge follow-up prompts.
+102 | unrelated | Integrates tail-only replay configuration in CLI settings.
+103 | ambiguous | Fixes bridge port discovery and launches only after a resolved-port check. The report establishes a duplicate dashboard, but lacks evidence that #10 introduced the wrong config-source precedence.
+104 | unrelated | Adds OpenSpec readiness and init affordances over the API.
+105 | unrelated | Rotates keeper logs and adds their metrics to health output.
+106 | unrelated | Adds shared native-runtime ABI identity and spawn environment policy.
+107 | unrelated | Changes discovery precedence after the later port resolver and adds an ephemeral lifecycle mode. The affected discovery-first behavior predates #10.
+108 | unrelated | Implements manifests and provisioning for skill tools.
+109 | unrelated | Makes the later hardcoded ten-second bridge startup timeout configurable. #10's bridge launch intentionally had no timeout. GitHub associates this landed commit with #610, the same PR as the adjacent completion commit.
+110 | unrelated | Completes the configurable bridge timeout change with tests and user-facing setting. The hardcoded ten-second bridge timeout came from #205, after #10.
+111 | unrelated | Preserves pending prompts across replay and adds critical-frame delivery.
+112 | unrelated | Repairs connect snapshot delivery and paging for state frames.
+113 | unrelated | Adds lazy session archive loading and folder-level folding.
+114 | unrelated | Reconciles session status when later backpressure handling sheds updates.
+115 | unrelated | Adds session delivery attribution and host pressure state.
+116 | unrelated | Terminates orphaned tool cards and subagents on session end.
+117 | unrelated | Adds tiered MCP tools and manifest gates; an unchanged process helper is moved or re-exported.
+118 | unrelated | Integrates archive-on-end service sessions and registry frame delivery changes.
+119 | unrelated | Changes per-session V8 heap bounds and GC telemetry; the report concerns later NODE_OPTIONS heap inheritance.
+120 | unrelated | Enforces coherence between served build and plugin registry hashes.
+121 | unrelated | Adds access grants and operator review endpoints.
+122 | unrelated | Delegates provider OAuth to Pi and adds related routes.
+123 | ambiguous | Issue #720 and the patch demonstrate loss of Windows Path entries. The faulty shared buildSpawnEnv implementation is added in the same bundled merge, but the original parity launcher uses raw process.env. The candidate fixes later adoption of the helper and it is unclear whether its active failure belongs to this spec or the separate platform consolidation.
+124 | unrelated | Adds the access grant dialog interface and grant request endpoints.
+125 | unrelated | Integrates creative skill features and their reload-dispatch context.
+126 | unrelated | Adds refusal remedies and the access prompt dialog to previews.
+127 | unrelated | Adds plugin credential storage, OAuth seams and bridge protocol routes.
+128 | unrelated | Changes theme tokens and readable session action surfaces.
+129 | unrelated | Changes trusted-network handling of relayed loopback addresses; the affected path is authentication.
+130 | unrelated | Adds push notifications and settings for dashboard attention events.
+131 | unrelated | Adds gateway provider connection/status and Tailscale labels.
+132 | unrelated | Adds Electron runtime overlay installation, health gating and rollback.
+133 | unrelated | Introduces principal identity, ownership and session routing.
+134 | unrelated | Couples the new heap budget with event-store limits and restamps heap options on restart. This repairs configuration of later heap controls.
+135 | unrelated | Reclaims stale gateway sockets based on owner identity and loopback state.
+136 | unrelated | Optimizes polling hot paths and network/resource discovery.
+137 | unrelated | Adds operator approval for agent file access outside workspaces.
+138 | unrelated | Changes credential and trust boundaries in OAuth, configuration and pairing.
+139 | unrelated | Adds multi-user identity and break-glass CLI token handling.
+140 | confirmed | #10 replaces the Unix-only lsof sweep with Windows netstat plus termination, allowing cmdStop to kill unowned Windows listeners on the configured ports. The pre-#10 sweep cannot discover those listeners on Windows. #814 adds ownership partitioning before the sweep kills processes and reports that a foreign-HOME server survives. Attribution is limited to the Windows port-discovery and cleanup behavior introduced by #10.
+141 | unrelated | Switches AppImage cold boot to a native TypeScript loader. The newly observed native ESM failures and loader transition postdate the original parity implementation.
+142 | unrelated | Adds focus-mode and session card display settings.
+143 | unrelated | Adds context-mode plugin settings and a new contributor hook for spawn environment variables.
+144 | unrelated | Integrates plugin bridge contributions and Electron release changes. Shared session handler/routes serve those features.
+145 | unrelated | Archives plugin-declared service sessions when their lifecycle ends.
+146 | unrelated | Adds the managed service registry and related CLI commands.
+147 | unrelated | Distinguishes pending versus discarded tool results in REST responses.
+148 | unrelated | Adds endpoint-bound credential proof to clients, including Electron and CLI, as an authentication redesign.
+149 | unrelated | Stabilizes mDNS identity and selector behavior, with discovery fixture updates.
+150 | unrelated | Removes the jiti server option in favor of native strip-only loading. The corrective scope belongs to the later loader migration.
+151 | unrelated | Adds credential vault storage, grants, environment delivery and settings.
+152 | unrelated | Adds the ACP agent session driver and session resumption dispatch.
+153 | unrelated | Redesigns the folder-home split pane and spawn-time session options.
+154 | ambiguous | Corrects hung or foreign server classification and PID/lock handling for start/status. The new report and tests cover later ownership and liveness machinery. Attribution of the older start-detection symptom to #10 remains unresolved.
+155 | unrelated | Adds device-initiated LAN pairing requests to the server.
+156 | unrelated | Issue #459 ties failed unattended session reaping to use of the headless registry for tmux sessions. The patch repairs session termination, outside the dashboard port cleanup.
+157 | unrelated | Adds a Pi global settings editor and default-model synchronization.
+158 | unrelated | Adds a global pending-question stack and REST answers.
+159 | unrelated | Repairs pairing approval refusal and Electron credential handoff described in #840.

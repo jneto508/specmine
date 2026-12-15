@@ -1,0 +1,22 @@
+packet,fixed_window_order,repo_name,spec_id,implementation_sha,target_branch,window_end_utc,full_window_fix_count,verified_fix_ids,landing_grade,original_grade,original_version_matches
+B01,,Bochner/lazyssh,openspec-07720e4535f77ac536c0,8f0b630d0330c3e1da2eecef93d4dab6369df3fc,main,2026-04-10T21:25:27Z,0,,4.0,4.0,false
+B02,,crsmithdev/edm,openspec-0749aa4c243762286c0f,24d0992771a9d47c9171aaa9c431843be18687b8,main,2026-05-27T23:44:09Z,2,commit:1df0f66bc7217a6d1952425a635f8154c1e308c3 commit:cc57a8d6841205669b51d409c8c1f2b1af64a8e4,3.0,4.0,true
+B03,1,leike0813/Zotero-Skills,openspec-ee1f21600de77ab7fa10,d286ce4589bd034579503b04db5adab7471d47aa,main,2026-08-12T16:41:16Z,0,,4.0,4.0,true
+B04,2,qzw881130/AI-NovelFlow,openspec-c5953bfc8f1c91a06201,9929bef0a9acb12fbddcc34ba6bbac021066bded,main,2026-08-29T16:45:09Z,2,pr:16 pr:19,4.25,,true
+B05,3,typemd/typemd,openspec-3ef8f460b7f59d8fb2f9,75f42b70193e43ccc3db6f37e671b8c57deb28e4,main,2026-09-13T16:27:06Z,1,pr:337,4.5,4.75,true
+B06,4,BlackBeltTechnology/pi-agent-dashboard,openspec-a5a8dce1f577b3bc4cc8,ba95a9bb4445922b1c2d423cd22a08ddc113c943,develop,2026-09-29T09:05:33Z,1,commit:3f04778a723e3b3d5d95ac57619d293fdeafc368,4.5,5.0,true
+B07,5,Kahtaf/OpenCandle,openspec-691c33423aae3359e37b,75faefed6670c5bffa373de59776cc3547e45a17,main,2026-10-09T02:52:47Z,0,,5.0,5.0,true
+B08,6,open-platform-model/opm-operator,openspec-c0d044fc74173a277f5d,ac8b6e5bbdd9ad9521474e460a653277c5e60db1,main,2026-10-14T09:19:53Z,1,pr:265,4.25,5.0,true
+B09,,Benni-Math/ormstunga,openspec-9d1e28c9dc1065a0476a,e7625a9a25a43fcb96c8f9291fd564dc94702204,main,2026-10-22T01:10:07Z,0,,5.0,5.0,true
+B10,,podlodka-ai-club/the-furnace,openspec-0446de82cafb08b31874,8611cfe034bfe67f2edbcb205ffa2bef10e1fc3f,main,2026-10-25T14:54:28Z,1,pr:12,4.5,5.0,true
+B11,,Phunguy65/zero-meeting-system,openspec-990755147c2bcd2691f7,66a8f300a5d42b0e78f4c682b95869a5637d8227,main,2026-10-28T03:18:26Z,0,,4.5,5.0,true
+B12,,yasdef/yasdef-overmind,openspec-d4ccf39ec26c24c7f707,dc26806e2fc120535bf4cff530f0a20952cf650a,main,2026-10-28T10:09:27Z,1,commit:bf785049d55f6bbeabb631a8079239a075b255c8,5.0,5.0,true
+B13,,LisandroRomero/sdd-parcial1-gestion,openspec-72abaccb2cdf1e382cd2,2433feba0cb50bd376ad9d4ca71417792ced1c45,main,2026-11-02T19:58:03Z,1,commit:aade674866cd0215cefb8d6b386f99178904f4a0,4.25,4.5,true
+B14,,microsoft-sgp/m365copilot-game,openspec-11555ea78f0ac79f9c13,1fc383f3042b767aaff8dc6c140509cd5fcc08d6,develop,2026-11-16T17:04:23Z,0,,5.0,5.0,true
+B15,,finol-digital/Card-Game-Simulator,openspec-239fac43e43ff65eb2e2,c0d96572596a5a33ca084b1bcf6420d984be3987,main,2026-11-18T05:40:51Z,1,pr:444,4.25,4.0,true
+B16,7,szzzzzz111/agentic-codeops,openspec-5bc513db5e7d037aa05c,c5ec1ff747956538c1d682843a3c413ea021b711,main,2026-11-22T02:30:26Z,1,commit:6b19a805373ceaad2f4101162a7fedbf842b23ea,5.0,5.0,true
+B17,,Niord/bluetti_connector,openspec-e5dba78d0aa08e9cc0e4,645918bcc68244ceaa5af46158a9d10edf7e5df0,main,2026-11-22T17:49:51Z,0,,4.0,4.25,true
+B18,8,cominotti/lushtext,openspec-63ee5783b6312ca81d06,80464c369a7a269d73ec4eb84e1b4ce77ba2a281,main,2026-11-24T23:45:41Z,0,,4.75,5.0,true
+B19,9,aditrioka/nearyou-id,openspec-bfea403b136c5b01615a,7651fddc61a2fa84bcb4feac5abeeaa5eb59e9f7,main,2026-12-01T19:06:52Z,0,,5.0,5.0,true
+B20,,WENZIZZHENG/story-spec,openspec-a0b780f001870c8daca0,510f34751b8fac6246c6a569a74baf5c54c2f71f,main,2026-12-06T03:27:39Z,0,,5.0,5.0,false
+B21,10,Acerola-1/hagimi-monitor,openspec-4edae4e3d338ba9a5280,88a64562299e6ebfeac590c8770941e4db70f82c,main,2026-12-08T08:31:44Z,1,commit:72852bf00205591f841c696c8c09b35ae63e4703,3.75,4.75,true

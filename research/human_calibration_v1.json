@@ -1,0 +1,619 @@
+{
+  "version": "human_ratings_v1",
+  "source_workbook": "pilot_50.xlsx",
+  "source_sha256": "0eee42b07a57dd6a52a7b46a553896145936b488b8b2567789eae2ca55abdd1c",
+  "spec_sheet": "pilot_50",
+  "shared_criteria": {
+    "clarity": "Clarity",
+    "specificity": "Specificity",
+    "traceability": "Traceability/Implementability",
+    "tests": "Testability"
+  },
+  "cases": [
+    {
+      "workbook_row": 2,
+      "repo_name": "finol-digital/Card-Game-Simulator",
+      "change_dir": "openspec/changes/archive/2026-05-20-fix-card-back-persistence",
+      "spec_id": "openspec-239fac43e43ff65eb2e2",
+      "ratings": [
+        {
+          "sheet": "Declans Ratings",
+          "spec_cell": "A2",
+          "criteria": {
+            "clarity": {
+              "score": 5,
+              "cell": "B2",
+              "original_value": "5.0"
+            },
+            "specificity": {
+              "score": 3,
+              "cell": "C2",
+              "original_value": "3: Default/empty value representation and return value of serialization are unspecified. \"Add or update tests\" language is non-specific."
+            },
+            "coverage_completeness": {
+              "score": 5,
+              "cell": "D2",
+              "original_value": "5.0"
+            },
+            "tests": {
+              "score": 5,
+              "cell": "E2",
+              "original_value": "5.0"
+            },
+            "internal_consistency": {
+              "score": 5,
+              "cell": "F2",
+              "original_value": "5.0"
+            },
+            "feasibility_constraints": {
+              "score": 5,
+              "cell": "G2",
+              "original_value": "5.0"
+            },
+            "traceability": {
+              "score": 4,
+              "cell": "H2",
+              "original_value": "4.0"
+            }
+          },
+          "notes": {}
+        },
+        {
+          "sheet": "alexs ratings",
+          "spec_cell": "A2",
+          "criteria": {
+            "clarity": {
+              "score": 3,
+              "cell": "B2",
+              "original_value": "3 - not obvious to outsider why backFaceId is different from backs? "
+            },
+            "specificity": {
+              "score": 3,
+              "cell": "C2",
+              "original_value": "3.0"
+            },
+            "coverage_completeness": {
+              "score": 4,
+              "cell": "D2",
+              "original_value": "4.0"
+            },
+            "tests": {
+              "score": 2,
+              "cell": "E2",
+              "original_value": "2 - mentions one set of tests in design but vague in tasks"
+            },
+            "internal_consistency": {
+              "score": 5,
+              "cell": "F2",
+              "original_value": "5.0"
+            },
+            "feasibility_constraints": {
+              "score": 5,
+              "cell": "G2",
+              "original_value": "5.0"
+            },
+            "traceability": {
+              "score": 4,
+              "cell": "H2",
+              "original_value": "4.0"
+            }
+          },
+          "notes": {
+            "Notes": {
+              "cell": "I2",
+              "original_value": "Non-goals in design is good"
+            }
+          }
+        },
+        {
+          "sheet": "Joshs Ratings",
+          "spec_cell": "A2",
+          "criteria": {
+            "clarity": {
+              "score": 5,
+              "cell": "B2",
+              "original_value": "5.0"
+            },
+            "specificity": {
+              "score": 4,
+              "cell": "C2",
+              "original_value": "4.0"
+            },
+            "coverage_completeness": {
+              "score": 4,
+              "cell": "D2",
+              "original_value": "4.0"
+            },
+            "tests": {
+              "score": 2,
+              "cell": "E2",
+              "original_value": "2.0"
+            },
+            "internal_consistency": {
+              "score": 5,
+              "cell": "F2",
+              "original_value": "5.0"
+            },
+            "feasibility_constraints": {
+              "score": 5,
+              "cell": "G2",
+              "original_value": "5.0"
+            },
+            "traceability": {
+              "score": 5,
+              "cell": "H2",
+              "original_value": "5.0"
+            }
+          },
+          "notes": {
+            "Quotations": {
+              "cell": "I2",
+              "original_value": "\"Decision, Rationale, Alternative considered\" is a great and clear way of putting things"
+            },
+            "Notes": {
+              "cell": "J2",
+              "original_value": "I don't knwo how I feel about testability, obviously there can be tests done for any change made, but the user doesnt explicitly say anything about testing."
+            }
+          }
+        }
+      ],
+      "observations": "Decision, rationale and alternatives make the change easy for some reviewers to follow, but unexplained terminology can lower clarity. Unspecified default and empty values or serialization return values leave implementation choices open. A generic instruction to add or update tests drew much lower testability marks from two reviewers than from the third."
+    },
+    {
+      "workbook_row": 3,
+      "repo_name": "atilladeniz/Kubeli",
+      "change_dir": "openspec/changes/refactor-tauri-command-client-modules",
+      "spec_id": "openspec-698e1d87140e5d094f63",
+      "ratings": [
+        {
+          "sheet": "Declans Ratings",
+          "spec_cell": "A3",
+          "criteria": {
+            "clarity": {
+              "score": 5,
+              "cell": "B3",
+              "original_value": "5.0"
+            },
+            "specificity": {
+              "score": 4,
+              "cell": "C3",
+              "original_value": "4: Doesn't specify which functions/behavior belongs in each new module"
+            },
+            "coverage_completeness": {
+              "score": 5,
+              "cell": "D3",
+              "original_value": "5.0"
+            },
+            "tests": {
+              "score": 4,
+              "cell": "E3",
+              "original_value": "4: Basically says run existing tests and make sure nothing breaks."
+            },
+            "internal_consistency": {
+              "score": 5,
+              "cell": "F3",
+              "original_value": "5.0"
+            },
+            "feasibility_constraints": {
+              "score": 5,
+              "cell": "G3",
+              "original_value": "5.0"
+            },
+            "traceability": {
+              "score": 5,
+              "cell": "H3",
+              "original_value": "5.0"
+            }
+          },
+          "notes": {}
+        },
+        {
+          "sheet": "alexs ratings",
+          "spec_cell": "A3",
+          "criteria": {
+            "clarity": {
+              "score": 4,
+              "cell": "B3",
+              "original_value": "4.0"
+            },
+            "specificity": {
+              "score": 5,
+              "cell": "C3",
+              "original_value": "5.0"
+            },
+            "coverage_completeness": {
+              "score": 4,
+              "cell": "D3",
+              "original_value": "4 - small fix, hits the marks? "
+            },
+            "tests": {
+              "score": 3,
+              "cell": "E3",
+              "original_value": "3 - testing seems simple, not really required"
+            },
+            "internal_consistency": {
+              "score": 5,
+              "cell": "F3",
+              "original_value": "5.0"
+            },
+            "feasibility_constraints": {
+              "score": 5,
+              "cell": "G3",
+              "original_value": "5.0"
+            },
+            "traceability": {
+              "score": 3,
+              "cell": "H3",
+              "original_value": "3.0"
+            }
+          },
+          "notes": {
+            "Notes": {
+              "cell": "I3",
+              "original_value": "Fix itself seems really simple frankly"
+            }
+          }
+        },
+        {
+          "sheet": "Joshs Ratings",
+          "spec_cell": "A3",
+          "criteria": {
+            "clarity": {
+              "score": 4,
+              "cell": "B3",
+              "original_value": "4.0"
+            },
+            "specificity": {
+              "score": 3,
+              "cell": "C3",
+              "original_value": "3.0"
+            },
+            "coverage_completeness": {
+              "score": 4,
+              "cell": "D3",
+              "original_value": "4.0"
+            },
+            "tests": {
+              "score": 5,
+              "cell": "E3",
+              "original_value": "5.0"
+            },
+            "internal_consistency": {
+              "score": 4,
+              "cell": "F3",
+              "original_value": "4.0"
+            },
+            "feasibility_constraints": {
+              "score": 5,
+              "cell": "G3",
+              "original_value": "5.0"
+            },
+            "traceability": {
+              "score": 4,
+              "cell": "H3",
+              "original_value": "4.0"
+            }
+          },
+          "notes": {
+            "Quotations": {
+              "cell": "I3",
+              "original_value": "Risks and mitigations are good, let the agent know there could be faults"
+            }
+          }
+        }
+      ],
+      "observations": "Clear risks and mitigations can improve readability. Splitting code into named modules can leave specificity or traceability gaps when the spec does not assign individual functions or behaviors to those modules. Reviewers differed on how much credit to give running the existing tests and checking for regressions."
+    },
+    {
+      "workbook_row": 4,
+      "repo_name": "rdkcentral/Thunder",
+      "change_dir": "openspec/changes/move-commchannel-channelmap-cpp",
+      "spec_id": "openspec-62c1b2afdd9a414817d8",
+      "ratings": [
+        {
+          "sheet": "alexs ratings",
+          "spec_cell": "A4",
+          "criteria": {
+            "clarity": {
+              "score": 3,
+              "cell": "B4",
+              "original_value": "3 - not exaclty human-readable? too much re-hashing of same stuff (see Usage Matrix)"
+            },
+            "specificity": {
+              "score": 5,
+              "cell": "C4",
+              "original_value": "5 - pseudocode and ownership logic is basically all written out"
+            },
+            "coverage_completeness": {
+              "score": 5,
+              "cell": "D4",
+              "original_value": "5 - if anything TOO much coverage"
+            },
+            "tests": {
+              "score": 3,
+              "cell": "E4",
+              "original_value": "3 - needs testing specifics, but overall specificity i think covers testing in a way"
+            },
+            "internal_consistency": {
+              "score": 4,
+              "cell": "F4",
+              "original_value": "4 - just hard to keep track between the 3 docs"
+            },
+            "feasibility_constraints": {
+              "score": 3,
+              "cell": "G4",
+              "original_value": "3 - only because 2 stage change, would probably be better as 2 separate ones"
+            },
+            "traceability": {
+              "score": 5,
+              "cell": "H4",
+              "original_value": "5.0"
+            }
+          },
+          "notes": {
+            "Notes": {
+              "cell": "I4",
+              "original_value": "Everything explained in super detail w/ justification in the proposal, but it leaves the design and tasks seeming kinda useless. Too much contained in the proposal, keep broad ideas separate from the specifics!!"
+            }
+          }
+        },
+        {
+          "sheet": "Joshs Ratings",
+          "spec_cell": "A4",
+          "criteria": {
+            "clarity": {
+              "score": 3,
+              "cell": "B4",
+              "original_value": "3.0"
+            },
+            "specificity": {
+              "score": 5,
+              "cell": "C4",
+              "original_value": "5.0"
+            },
+            "coverage_completeness": {
+              "score": 5,
+              "cell": "D4",
+              "original_value": "5.0"
+            },
+            "tests": {
+              "score": 5,
+              "cell": "E4",
+              "original_value": "5.0"
+            },
+            "internal_consistency": {
+              "score": 5,
+              "cell": "F4",
+              "original_value": "5.0"
+            },
+            "feasibility_constraints": {
+              "score": 4,
+              "cell": "G4",
+              "original_value": "4.0"
+            },
+            "traceability": {
+              "score": 3,
+              "cell": "H4",
+              "original_value": "3.0"
+            }
+          },
+          "notes": {
+            "Quotations": {
+              "cell": "I4",
+              "original_value": "Not a quote, but I think that being very explicit in what you want like how this spec does it is extremely beneficial"
+            },
+            "Notes": {
+              "cell": "J4",
+              "original_value": "Theres a lot to read honestly, I think with this much wording it may be more difficult to implement these changes."
+            }
+          }
+        }
+      ],
+      "observations": "Detailed pseudocode and ownership rules supported high specificity despite lower clarity due to repetition and length. Reviewers differed on traceability and testing, including whether implementation detail supplied enough verification detail."
+    },
+    {
+      "workbook_row": 5,
+      "repo_name": "nold-ai/specfact-cli",
+      "change_dir": "openspec/changes/archive/2026-03-09-backlog-module-ownership-cleanup",
+      "spec_id": "openspec-75404771da5b1d72f64c",
+      "ratings": [
+        {
+          "sheet": "alexs ratings",
+          "spec_cell": "A5",
+          "criteria": {
+            "clarity": {
+              "score": 3,
+              "cell": "B5",
+              "original_value": "3 - not entirely clear to outsider what the program does? "
+            },
+            "specificity": {
+              "score": 4,
+              "cell": "C5",
+              "original_value": "4 - dependency listing is good"
+            },
+            "coverage_completeness": {
+              "score": 4,
+              "cell": "D5",
+              "original_value": "4.0"
+            },
+            "tests": {
+              "score": 4,
+              "cell": "E5",
+              "original_value": "4 - some listed in design, plus \"acceptance criteria\" in proposal is good starting point"
+            },
+            "internal_consistency": {
+              "score": 5,
+              "cell": "F5",
+              "original_value": "5.0"
+            },
+            "feasibility_constraints": {
+              "score": 5,
+              "cell": "G5",
+              "original_value": "5.0"
+            },
+            "traceability": {
+              "score": 4,
+              "cell": "H5",
+              "original_value": "4 - tasks pretty good"
+            }
+          },
+          "notes": {}
+        },
+        {
+          "sheet": "Joshs Ratings",
+          "spec_cell": "A5",
+          "criteria": {
+            "clarity": {
+              "score": 5,
+              "cell": "B5",
+              "original_value": "5.0"
+            },
+            "specificity": {
+              "score": 3,
+              "cell": "C5",
+              "original_value": "3.0"
+            },
+            "coverage_completeness": {
+              "score": 4,
+              "cell": "D5",
+              "original_value": "4.0"
+            },
+            "tests": {
+              "score": 5,
+              "cell": "E5",
+              "original_value": "5.0"
+            },
+            "internal_consistency": {
+              "score": 5,
+              "cell": "F5",
+              "original_value": "5.0"
+            },
+            "feasibility_constraints": {
+              "score": 5,
+              "cell": "G5",
+              "original_value": "5.0"
+            },
+            "traceability": {
+              "score": 5,
+              "cell": "H5",
+              "original_value": "5.0"
+            }
+          },
+          "notes": {
+            "Quotations": {
+              "cell": "I5",
+              "original_value": "\"Core that must be removed or moved\" dont give your agent the choice to do what you dont want."
+            },
+            "Notes": {
+              "cell": "J5",
+              "original_value": "It's an easy fix, so i wouldn't necessarily say that this spec should be failing in really any aspect. It could just be a little more specific."
+            }
+          }
+        }
+      ],
+      "observations": "Listing dependencies and explicitly stating what must be removed or moved can make the work actionable. The two reviewers differed on clarity and completeness of implementation details. Acceptance criteria and the design's checks supported stronger testing ratings."
+    },
+    {
+      "workbook_row": 6,
+      "repo_name": "SHUD-System/rSHUD",
+      "change_dir": "openspec/changes/issue-18-river-network-validation",
+      "spec_id": "openspec-db4de304abc19b907f40",
+      "ratings": [
+        {
+          "sheet": "alexs ratings",
+          "spec_cell": "A6",
+          "criteria": {
+            "clarity": {
+              "score": 5,
+              "cell": "B6",
+              "original_value": "5.0"
+            },
+            "specificity": {
+              "score": 4,
+              "cell": "C6",
+              "original_value": "4 - discussion of failing early being a priority, etc."
+            },
+            "coverage_completeness": {
+              "score": 4,
+              "cell": "D6",
+              "original_value": "4 - complete but relatively small fix imo? "
+            },
+            "tests": {
+              "score": 5,
+              "cell": "E6",
+              "original_value": "5 - specificity on past tests that should hold is really good"
+            },
+            "internal_consistency": {
+              "score": 5,
+              "cell": "F6",
+              "original_value": "5.0"
+            },
+            "feasibility_constraints": {
+              "score": 5,
+              "cell": "G6",
+              "original_value": "5.0"
+            },
+            "traceability": {
+              "score": 5,
+              "cell": "H6",
+              "original_value": "5 - tasks are extremely clear here, even for a human"
+            }
+          },
+          "notes": {}
+        },
+        {
+          "sheet": "Joshs Ratings",
+          "spec_cell": "A6",
+          "criteria": {
+            "clarity": {
+              "score": 5,
+              "cell": "B6",
+              "original_value": "5.0"
+            },
+            "specificity": {
+              "score": 5,
+              "cell": "C6",
+              "original_value": "5.0"
+            },
+            "coverage_completeness": {
+              "score": 5,
+              "cell": "D6",
+              "original_value": "5.0"
+            },
+            "tests": {
+              "score": 5,
+              "cell": "E6",
+              "original_value": "5.0"
+            },
+            "internal_consistency": {
+              "score": 5,
+              "cell": "F6",
+              "original_value": "5.0"
+            },
+            "feasibility_constraints": {
+              "score": 5,
+              "cell": "G6",
+              "original_value": "5.0"
+            },
+            "traceability": {
+              "score": 5,
+              "cell": "H6",
+              "original_value": "5.0"
+            }
+          },
+          "notes": {
+            "Quotations": {
+              "cell": "I6",
+              "original_value": "Specifying that there are no modified capabilities is good, i like how the writer is clear that nothing should be modified, only created."
+            },
+            "Notes": {
+              "cell": "J6",
+              "original_value": "I liked seeing that the design portion was much bigger than everything else. It's very important for an agent to be able to use your own decisions instead of theirs."
+            }
+          }
+        }
+      ],
+      "observations": "Early failure behavior, explicit expected behavior for existing tests, and concrete implementation tasks supported high tests and traceability ratings. Even here, reviewers differed on specificity."
+    }
+  ]
+}

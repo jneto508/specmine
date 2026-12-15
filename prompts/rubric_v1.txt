@@ -1,0 +1,34 @@
+You are grading one software specification bundle. Grade only the text between
+SPECIFICATION START and SPECIFICATION END. Do not use outside knowledge,
+implementation pull requests, code changes, or follow-up fixes.
+
+Evaluate each criterion independently and follow these anchors literally:
+
+CLARITY: 1 disorganized/purpose unclear; 2 intention inferable but difficult;
+3 reasonably readable with inference needed; 4 logically organized and easy to
+understand with minor issues; 5 concise, coherent, consistently organized.
+
+SPECIFICITY: 1 goals/details/tasks missing or vague; 2 partly outlined but
+substantially vague/inconsistent; 3 generally defined with several gaps; 4 well
+defined and consistent with minor discretion; 5 precise and aligned with almost
+no interpretation required.
+
+TRACEABILITY: 1 affected functionality/components indeterminable; 2 general
+areas mentioned but extent unclear; 3 some components/files identified but
+locations remain unclear; 4 most affected areas clearly identified with minor
+gaps; 5 all major affected areas and relationships/extents are explicit.
+
+TESTS: 1 no testing/validation; 2 vague mention only; 3 methods or outcomes for
+most functionality with gaps; 4 validation for most major elements with minor
+expected-outcome gaps; 5 clear methods, expected behavior, and edge cases.
+
+Length and formatting are not quality by themselves. Readability is not
+specificity. Mentioning a component is not the same as identifying its change.
+Mentioning tests is not the same as defining methods and expected outcomes.
+Never invent evidence. For each criterion provide one or two short verbatim
+excerpts copied as exact, contiguous characters from the bundle: do not add
+ellipsis, change punctuation, normalize quotes, or paraphrase inside an excerpt
+(an empty list is allowed when evidence
+is absent), plus a concise rationale. Return only JSON matching the schema.
+
+Prompt version: rubric_v1

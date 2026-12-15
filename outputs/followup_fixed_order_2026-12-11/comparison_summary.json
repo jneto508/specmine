@@ -1,0 +1,75 @@
+{
+  "cohort": 50,
+  "validated_anchors": 28,
+  "elapsed_anchors_at_queue_cutoff": 21,
+  "cutoff_utc": "2026-12-11T19:50:00Z",
+  "window_audits_previously_complete": 11,
+  "window_audits_completed_this_pass": 10,
+  "newly_screened_first_parent_landings": 4109,
+  "newly_screened_merged_prs": 1437,
+  "nested_prs_reconciled": 32,
+  "historical_prs_reviewed_separately": 2,
+  "target_branch_windows_for_comparison": {
+    "packages": 21,
+    "with_at_least_one_fix": 11,
+    "fixes": 13
+  },
+  "newly_verified_repairs": [
+    "qzw881130/AI-NovelFlow pr:16",
+    "Acerola-1/hagimi-monitor commit:72852bf00205591f841c696c8c09b35ae63e4703"
+  ],
+  "total_cohort_verified_fix_lower_bound": 14,
+  "independent_landing_grades": {
+    "grade_5": {
+      "packages": 7,
+      "with_at_least_one_fix": 2,
+      "fixes": 2
+    },
+    "grade_below_5": {
+      "packages": 14,
+      "with_at_least_one_fix": 9,
+      "fixes": 11
+    }
+  },
+  "same_version_original_grades": {
+    "grade_5": {
+      "packages": 11,
+      "with_at_least_one_fix": 5,
+      "fixes": 5
+    },
+    "grade_below_5": {
+      "packages": 7,
+      "with_at_least_one_fix": 5,
+      "fixes": 6
+    }
+  },
+  "same_version_independent_grades": {
+    "grade_5": {
+      "packages": 6,
+      "with_at_least_one_fix": 2,
+      "fixes": 2
+    },
+    "grade_below_5": {
+      "packages": 12,
+      "with_at_least_one_fix": 8,
+      "fixes": 9
+    }
+  },
+  "same_version_grade_agreement": {
+    "packages": 18,
+    "all_four_equal_packages": 7,
+    "exact_agreement_by_dimension": {
+      "clarity": 16,
+      "specificity": 10,
+      "traceability": 16,
+      "tests": 12
+    },
+    "exact_criterion_agreements": 54,
+    "total_criteria": 72
+  },
+  "new_waves": {
+    "packages": 10,
+    "with_at_least_one_fix": 6,
+    "fixes": 7
+  }
+}

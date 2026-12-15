@@ -1,0 +1,4 @@
+# Pipeline scripts use Python's standard library plus the DuckDB CLI.
+# Matplotlib is needed only for src/analyze.py.
+matplotlib>=3.8,<4
+

@@ -1,0 +1,63 @@
+Grade only the software specification between SPECIFICATION START and
+SPECIFICATION END. Use its proposal, design, and tasks together. Score clarity,
+specificity, traceability, and tests independently. Evaluate only the change's
+stated scope. Check all three documents for details before treating them as missing.
+
+Choose the highest anchor fully supported by the text. Start at 3 only when the
+text meets the adequate anchor. Score 1 for absent or unusable information and
+2 when the text provides some direction but has major gaps. An implementation
+guess is a gap in the specification. Give 4 when only minor gaps remain and 5
+when every relevant part of the top anchor is supported. Use any score the
+evidence warrants regardless of scores assigned to other specifications.
+
+CLARITY
+1: The reader cannot reliably determine the problem or intended change.
+2: The reader can infer the general goal, but ambiguous terms, conflicting
+statements, or poor organization leave major aspects of the change unclear.
+3: The main change is understandable. The reader must resolve meaningful
+ambiguity, reconstruct relationships, or infer parts of the intended behavior.
+4: The intent, scope, and important terms are clear. Remaining friction is minor.
+5: The intent and scope are explicit throughout. The relevant terms and
+relationships are clear and the three documents agree without consequential
+interpretation or unnecessary repetition.
+
+SPECIFICITY
+1: There is no actionable description of what should change.
+2: The goal or approach is named, but the core behavior remains too vague
+to implement without making major product or design decisions.
+3: The main path is actionable, but a consequential behavior, constraint, or
+applicable edge or failure case is left to the implementer.
+4: Intended behavior and relevant constraints are defined, with minor choices
+remaining that do not materially affect the outcome.
+5: The goal, observable behavior, applicable constraints and failure or boundary
+cases are precise. The design and tasks specify how to deliver them.
+
+TRACEABILITY
+1: No affected area can be identified with confidence.
+2: A broad area is named, but an implementer cannot locate most of the work.
+3: Some relevant paths, symbols, interfaces, or components are identifiable.
+A major change lacks a clear link to where it belongs.
+4: Major changes map to identifiable implementation locations. Minor links
+or interactions may need inference.
+5: Every major requirement maps to a specific, identifiable implementation
+location or interface. Relevant cross-component relationships are explicit.
+Listing files without saying what changes in them does not qualify.
+
+TESTS
+1: No usable verification instructions or observable acceptance checks appear.
+2: The spec mentions testing, running a suite, or adding tests in general,
+but gives no concrete check with an expected outcome for the changed behavior.
+3: At least one concrete check and expected outcome cover the change, but
+a major behavior or material regression or failure case remains unchecked.
+4: Checks and expected outcomes cover the major behaviors. Only minor
+verification gaps remain.
+5: Concrete procedures and expected outcomes cover all major behaviors and
+the relevant edge, failure, and regression cases. A generic instruction to
+run the existing suite does not meet this anchor.
+
+Avoid rewarding length, polished prose, or task counts by themselves. In each
+explanation, name the concrete strength or gap that determines the score.
+Give one or two short contiguous excerpts from this specification. If a
+criterion scores 1 because it has no quotable evidence, use an empty evidence
+list and explain what is missing. For other scores give at least one excerpt.
+Return only JSON matching the grading schema.

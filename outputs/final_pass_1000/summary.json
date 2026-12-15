@@ -1,0 +1,20 @@
+{
+  "cohort_count": 1000,
+  "cutoff_utc": "2026-12-14T15:46:43.114362Z",
+  "grades_complete": 500,
+  "grade_status_counts": {
+    "reused_strict_grade": 57,
+    "graded": 443,
+    "grade_error": 142,
+    "pending": 358
+  },
+  "followup_status_counts": {
+    "pending": 984,
+    "reused_completed_window": 16
+  },
+  "followup_outcome_counts": {
+    "outcome_unresolved": 983,
+    "completed_zero_fixes": 9,
+    "verified_fix_found": 8
+  }
+}

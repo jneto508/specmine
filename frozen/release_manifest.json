@@ -1,0 +1,52 @@
+[
+  {
+    "file": "kiro_files.parquet",
+    "bytes": 13866773,
+    "sha256": "0c6488b92ab60759fada8a35e2a0f6f7d31435c97eb1378e0ba6cecee2b98c7c"
+  },
+  {
+    "file": "openspec_artifact_files.parquet",
+    "bytes": 419958278,
+    "sha256": "0618d0c534fe730c6d9b173590279041341adba2c445a34aaf7d433cdca4d78e"
+  },
+  {
+    "file": "openspec_code_refs.parquet",
+    "bytes": 10415210,
+    "sha256": "a30924c09c35cead7d10643947ea480d71ef41a99214a19aea3991864c79412a"
+  },
+  {
+    "file": "pr_files.parquet",
+    "bytes": 5808191,
+    "sha256": "0a97aa62a1cbab92d6f235cd3665716159b9de6d8bedc23a0a43e303b5b679e6"
+  },
+  {
+    "file": "pull_requests.parquet",
+    "bytes": 590349,
+    "sha256": "4e6ac8e4ea6d55f71daaf722b98e19a1e788cad0ceffb01568f6722d6e6b58c8"
+  },
+  {
+    "file": "repo_trees.parquet",
+    "bytes": 1532485,
+    "sha256": "ee3903b845c120f7d4737c27ba231707da6d50fcc34384d41b8e525fafbb492b"
+  },
+  {
+    "file": "spec_content_features.parquet",
+    "bytes": 10783042,
+    "sha256": "a7ece89a9dbbb2452d355244d98883e3bfa9b74670d4912b71bde0eba0b06b50"
+  },
+  {
+    "file": "spec_file_commits.parquet",
+    "bytes": 422810704,
+    "sha256": "76b913e61840f804556c50579ad0d1d983300b29cbb0c878e0c73112fc1e2d39"
+  },
+  {
+    "file": "spec_files.parquet",
+    "bytes": 675630759,
+    "sha256": "63c98823a0117ad5a77fd71b951650371784aefedd19d303a097685e11a38144"
+  },
+  {
+    "file": "spec_links.parquet",
+    "bytes": 40892263,
+    "sha256": "50d75c162354fb8a5cc485600e623387f26743f33478ed7fe5ef9dbffaa6d498"
+  }
+]

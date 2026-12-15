@@ -1,0 +1,24 @@
+{
+  "test_scope": "Executed the spectral-flux Gaussian kernel extracted from the published MSAF 0.1.80 wheel. This isolated check does not exercise the full CLI.",
+  "msaf_wheel_sha256": "eaafc1fbf220374d0b497751c5faa4627a8f12304f884f208e634e16f9edb399",
+  "dependency_lock_url": "https://github.com/crsmithdev/edm/blob/24d0992771a9d47c9171aaa9c431843be18687b8/uv.lock",
+  "pypi_url": "https://pypi.org/project/msaf/0.1.80/",
+  "scipy_release_notes": "https://docs.scipy.org/doc/scipy/release/1.13.0-notes.html#expired-deprecations",
+  "scipy_version": "1.16.3",
+  "before": "AttributeError because scipy.signal.gaussian is absent.",
+  "after": "The same function returns a 27 by 27 array after the assignment in cc57a8d6.",
+  "correction": {
+    "spec_id": "openspec-0749aa4c243762286c0f",
+    "repo_name": "crsmithdev/edm",
+    "branch": "main",
+    "implementation_sha": "24d0992771a9d47c9171aaa9c431843be18687b8",
+    "commit_sha": "cc57a8d6841205669b51d409c8c1f2b1af64a8e4",
+    "landed_at": "2025-12-04T15:32:58+00:00",
+    "pr_number": "",
+    "subject": "add hybrid msaf-energy labeling",
+    "classification": "confirmed",
+    "verified_fix_identity": "commit:cc57a8d6841205669b51d409c8c1f2b1af64a8e4",
+    "rationale": "The original and fix-parent MSAF detector use sf and pin MSAF 0.1.80 with SciPy 1.16.3. The MSAF sf kernel calls the removed scipy.signal.gaussian and fails. This integration restores that binding before MSAF runs, in addition to its unrelated labeling feature.",
+    "evidence_url": "https://github.com/crsmithdev/edm/commit/cc57a8d6841205669b51d409c8c1f2b1af64a8e4"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "model": "gemma4:12b",
+  "ollama_url": "http://127.0.0.1:11434",
+  "context": 32768
+}
